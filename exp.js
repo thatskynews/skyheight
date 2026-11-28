@@ -1,11 +1,10 @@
 SkyExp.define({
   id: 'sky-exp',
   api: 1,
-  version: '1.1.5',
-  build: 17,
-  date: '2026-11-23',
+  version: '1.1.8',
+  build: 20,
+  date: '2026-11-28',
 
-  /* ============================== 样式 ============================== */
   css: `
 html[data-fx="frost"] .ibtn,html[data-fx="frost"] .top-avatar,html[data-fx="liquid"] .ibtn,html[data-fx="liquid"] .top-avatar{
   background:color-mix(in srgb, var(--surface) 46%, transparent);
@@ -32,28 +31,30 @@ html[data-fabvis="liquid"][data-theme="light"] .fab{color:#000}
 html[data-fabvis="liquid"] .fab.fab-lens{-webkit-backdrop-filter:var(--lens) blur(.4px) saturate(1.45) brightness(1.05);backdrop-filter:var(--lens) blur(.4px) saturate(1.45) brightness(1.05)}
 html[data-fx="liquid"]:not([data-btnvis="aura"]):not(#x) :is(.ibtn,.top-avatar)::before,html[data-fabvis="liquid"]:not([data-btnvis="aura"]):not(#x) .fab::before{content:none}
 html[data-fabvis="liquid"]:not(#x) .fab,html[data-fx="liquid"]:not(#x) :is(.ibtn,.top-avatar){isolation:isolate}
-html[data-btnvis="aura"] :is(.ibtn,.top-avatar,.avatar-btn,.btn,.dev-btn,.fab,.seg){isolation:isolate}
-html[data-btnvis="aura"] :is(.btn,.dev-btn,.avatar-btn){position:relative}
-html[data-btnvis="aura"]:not(#x) :is(.ibtn,.top-avatar,.avatar-btn,.btn,.dev-btn,.fab,.seg){
+html[data-btnvis="aura"] :is(.ibtn,.top-avatar,.avatar-btn,.btn,.dev-btn,.fab,.seg,.profile-card,.more-card){isolation:isolate}
+html[data-btnvis="aura"] :is(.btn,.dev-btn,.avatar-btn,.profile-card,.more-card){position:relative}
+html[data-btnvis="aura"]:not(#x) :is(.ibtn,.top-avatar,.avatar-btn,.btn,.dev-btn,.fab,.seg,.profile-card,.more-card){
   box-shadow:0 9px 14px -7px rgba(255,255,255,.13),0 20px 26px -12px rgba(255,255,255,.065)!important}
-html[data-btnvis="aura"] :is(.ibtn,.top-avatar,.avatar-btn,.btn,.dev-btn,.fab,.seg)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+html[data-btnvis="aura"] :is(.ibtn,.top-avatar,.avatar-btn,.btn,.dev-btn,.fab,.seg,.profile-card,.more-card)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
   background:linear-gradient(180deg,rgba(255,255,255,0) 0,rgba(255,255,255,0) 55%,rgba(255,255,255,.05) 100%);
   box-shadow:inset 0 1px 1px rgba(255,255,255,.2),inset 0 -1px 1px rgba(255,255,255,.34),inset 0 -10px 14px -9px rgba(255,255,255,.1)}
 html[data-btnvis="aura"] :is(.top-avatar,.avatar-btn)::before{z-index:2}
-html[data-btnvis="aura"][data-theme="light"]:not(#x) :is(.ibtn,.top-avatar,.avatar-btn,.btn,.dev-btn,.fab,.seg){
+html[data-btnvis="aura"][data-theme="light"]:not(#x) :is(.ibtn,.top-avatar,.avatar-btn,.btn,.dev-btn,.fab,.seg,.profile-card,.more-card){
   box-shadow:0 9px 14px -7px rgba(0,0,0,.12),0 20px 26px -12px rgba(0,0,0,.07)!important}
-html[data-btnvis="aura"][data-theme="light"] :is(.ibtn,.top-avatar,.avatar-btn,.btn,.dev-btn,.fab,.seg)::before{
+html[data-btnvis="aura"][data-theme="light"] :is(.ibtn,.top-avatar,.avatar-btn,.btn,.dev-btn,.fab,.seg,.profile-card,.more-card)::before{
   background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0) 45%,rgba(0,0,0,.02));
   box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 1px rgba(0,0,0,.09)}
 html[data-ctrl="pill"] :is(.ibtn,.top-avatar,.fab,.btn,.dev-btn,.seg,.seg button,.seg-thumb,.avatar-btn){border-radius:999px!important}
+html[data-ctrl="pill"] .profile-card{border-radius:999px!important;padding-right:24px}
+html[data-ctrl="pill"] .more-card{border-radius:28px!important}
 #fx-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
 html[data-btnfx="on"] :is(.ibtn,.top-avatar,.avatar-btn,.btn,.dev-btn,.fab,.social-links a){isolation:isolate;-webkit-tap-highlight-color:transparent}
-html[data-btnfx="on"] :is(.btn,.dev-btn,.avatar-btn),html[data-btnvis="glow"] :is(.btn,.dev-btn,.avatar-btn){position:relative}
-html[data-btnvis="glow"] :is(.ibtn,.top-avatar,.avatar-btn,.btn,.dev-btn,.fab,.seg){isolation:isolate}
-html[data-btnvis="glow"] :is(.ibtn,.top-avatar,.avatar-btn,.btn,.dev-btn,.fab,.seg)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+html[data-btnfx="on"] :is(.btn,.dev-btn,.avatar-btn),html[data-btnvis="glow"] :is(.btn,.dev-btn,.avatar-btn,.profile-card,.more-card){position:relative}
+html[data-btnvis="glow"] :is(.ibtn,.top-avatar,.avatar-btn,.btn,.dev-btn,.fab,.seg,.profile-card,.more-card){isolation:isolate}
+html[data-btnvis="glow"] :is(.ibtn,.top-avatar,.avatar-btn,.btn,.dev-btn,.fab,.seg,.profile-card,.more-card)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
   background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 45%,rgba(255,255,255,.025));
   box-shadow:inset 0 1px 1px rgba(255,255,255,.3),inset 0 -1px 1px rgba(255,255,255,.1),inset 0 0 0 1px rgba(255,255,255,.06),inset 0 0 10px rgba(255,255,255,.06)}
-html[data-btnvis="glow"][data-theme="light"] :is(.ibtn,.top-avatar,.avatar-btn,.btn,.dev-btn,.fab,.seg)::before{
+html[data-btnvis="glow"][data-theme="light"] :is(.ibtn,.top-avatar,.avatar-btn,.btn,.dev-btn,.fab,.seg,.profile-card,.more-card)::before{
   background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 45%,rgba(0,0,0,.02));
   box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -1px 1px rgba(0,0,0,.07),inset 0 0 0 1px rgba(0,0,0,.035),inset 0 0 8px rgba(255,255,255,.35)}
 html[data-btnvis="glow"] :is(.top-avatar,.avatar-btn)::before{z-index:2}
@@ -71,7 +72,6 @@ html[data-btnfx="on"] .fxb-on{transition:none!important;will-change:transform}
 .exp-ver{margin:22px 0 4px;text-align:center;font-size:12px;color:var(--on-surface-variant);opacity:.7;letter-spacing:.3px}
 `,
 
-  /* ============================== 文案 ============================== */
   strings: {
     zh: {
       secUiFx: '界面效果', secCtrl: '控件效果', secBtnFx: '按钮动效',
@@ -95,7 +95,6 @@ html[data-btnfx="on"] .fxb-on{transition:none!important;will-change:transform}
     }
   },
 
-  /* ============================== 逻辑 ============================== */
   init: function (host) {
     var M = this;
     var $ = host.$;
@@ -124,7 +123,6 @@ html[data-btnfx="on"] .fxb-on{transition:none!important;will-change:transform}
       return d.firstChild;
     }
 
-    /* 位移图：圆角矩形 SDF + 弧形边缘。R=横向、G=竖向、128=不推 */
     function lensMap(w, h, r) {
       var sc = Math.min(2, window.devicePixelRatio || 1), cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
       var cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
@@ -208,9 +206,6 @@ html[data-btnfx="on"] .fxb-on{transition:none!important;will-change:transform}
       scheduleLens();
     }
 
-    /* ---------- 按钮动效：形变（morph）+ 触摸照明（touch illumination） ----------
-       参考「液态玻璃-按钮组」：按下时按钮收缩并随手指拖动拉伸变形，松手弹簧回弹；
-       手指所在处有一团会跟随滑动的高光，边缘带一圈轮廓光。纯 CSS + rAF 弹簧，不依赖 WebGL。 */
     var BTN_SEL = '.ibtn,.top-avatar,.avatar-btn,.btn,.dev-btn,.fab,.social-links a';
     var reduceMo = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var items = [], btnRaf = 0, btnLast = 0, btnBound = false;
@@ -350,7 +345,6 @@ html[data-btnfx="on"] .fxb-on{transition:none!important;will-change:transform}
       applyBtn(); host.renderSettings();
     }
 
-    /* 暴露给 onSeg / getSeg */
     M._setFx = setFx; M._setCtrl = setCtrl; M._setBtn = setBtn; M._setVis = setVis; M._setFab = setFab;
     M._get = function (k) { return k === 'uiFx' ? fxPref : k === 'ctrlShape' ? ctrlPref : k === 'btnFx' ? btnPref : k === 'btnVis' ? visPref : k === 'fabVis' ? fabPref : null; };
 
@@ -361,7 +355,6 @@ html[data-btnfx="on"] .fxb-on{transition:none!important;will-change:transform}
     applyBtn(); applyVis();
   },
 
-  /* ============================== 界面 ============================== */
   mount: function (host, el) {
     if (!el.getAttribute('data-exp-ui')) {
       el.setAttribute('data-exp-ui', '1');
