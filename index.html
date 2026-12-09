@@ -947,7 +947,9 @@ a.btn{text-decoration:none}
   <div class="sheet-body"><div class="confirm-msg" id="lc-tip" style="line-height:1.75;padding-bottom:16px"></div>
     <div class="row2">
       <button class="btn outlined" id="lc-cancel" type="button" data-i="cancel"></button>
+      <a class="btn outlined" id="lc-win" href="#" target="_blank" rel="noopener" style="display:none"></a>
       <button class="btn filled" id="lc-ok" type="button"></button>
+      <a class="btn outlined" id="lc-win" href="#" target="_blank" rel="noopener" style="display:none"></a>
     </div>
   </div>
 </div>
@@ -1530,8 +1532,8 @@ zh: {
   updateSizeUnknown: '未知', updateNoNotes: '无更新说明',
   termsTitle: '服务条款与隐私政策', legalUpdated: '最后更新/{d}',
   copied: '链接已复制', emailCopied: '邮箱地址已复制', copyFailed: '复制失败',
-  shareSheetTitle: '下载 SkyHeight', shareTip: '您要下载 SkyHeight 安卓应用吗？轻点下方即可开始下载。',
-  shareCopy: '下载', shareCopied: '已开始下载',
+  shareSheetTitle: '下载 SkyHeight', shareTip: '您要下载 SkyHeight Android或Windows应用吗？轻点下方即可开始下载。',
+  shareCopy: '下载', shareCopied: '已开始下载', shareAndroid: 'Android版', shareWin: 'Windows版',
   moreExpTitle: '实验性功能', expTitle: '实验性功能', expConfirmTitle: '实验性功能', expConfirmTip: '您要进入实验性功能吗？实验性功能将包含更多的可玩性效果以及不确定性。', expConfirmOk: '开启', expLoadFail: '加载失败，请检查你的网络连接', expRetry: '重试',
   L_expOk: '实验性模块已加载 · {src} · v{v}', L_expBad: '实验性模块格式无效 · {src}', L_expApi: '实验性模块需要更新的应用版本 · {src} · api {v}', L_expRunErr: '实验性模块执行出错 · {src} · {m}', L_expNetFail: '实验性模块下载失败 · {m}', L_expNext: '实验性模块有新版本，将在下次启动生效', L_expRevFail: '实验性模块后台检查失败 · {m}', L_expSegErr: '实验性模块操作出错 · {m}', L_expIdbFail: 'IndexedDB 不可用，已退回 localStorage · {m}', L_expMigrate: '实验性模块缓存已迁移到 IndexedDB',
   moreDonateTitle: '捐赠支持', dnTitle: '捐赠支持', dnBubble: '适合您！',
@@ -1675,8 +1677,8 @@ zh: {
   updateSizeUnknown: 'Unknown', updateNoNotes: 'No release notes',
   termsTitle: 'Terms & Privacy', legalUpdated: 'Last updated:/{d}',
   copied: 'Link copied', emailCopied: 'Email copied', copyFailed: 'Copy failed',
-  shareSheetTitle: 'Download SkyHeight', shareTip: 'Download the SkyHeight Android app? Tap Download below to start.',
-  shareCopy: 'Download', shareCopied: 'Download started',
+  shareSheetTitle: 'Download SkyHeight', shareTip: 'Download the SkyHeight Android or Windows app? Tap below to start.',
+  shareCopy: 'Download', shareCopied: 'Download started', shareAndroid: 'Android', shareWin: 'Windows',
   moreExpTitle: 'Experimental', expTitle: 'Experimental', expConfirmTitle: 'Experimental', expConfirmTip: 'Enter experimental features? Experimental features include more playful effects and some uncertainty.', expConfirmOk: 'Turn on', expLoadFail: 'Load failed. Please check your network connection.', expRetry: 'Retry',
   L_expOk: 'Experimental module loaded · {src} · v{v}', L_expBad: 'Experimental module invalid · {src}', L_expApi: 'Experimental module needs a newer app · {src} · api {v}', L_expRunErr: 'Experimental module error · {src} · {m}', L_expNetFail: 'Experimental module download failed · {m}', L_expNext: 'New experimental module found, applies next launch', L_expRevFail: 'Experimental module background check failed · {m}', L_expSegErr: 'Experimental module action error · {m}', L_expIdbFail: 'IndexedDB unavailable, fell back to localStorage · {m}', L_expMigrate: 'Experimental module cache migrated to IndexedDB',
   moreDonateTitle: 'Donate', dnTitle: 'Donate', dnBubble: 'Just for you!',
@@ -1844,6 +1846,7 @@ zh: {
   var CURRENT_VER = '1.0.5', CURRENT_BUILD = '6650';
   var WEB_URL = 'https://cutt.ly/skyheight';
   var SHARE_URL = 'https://cutt.ly/skyheightapp';
+  var WIN_URL = 'https://cutt.ly/skyheightexe';
   var FEEDBACK_EMAIL = 'goskynews@outlook.com';
   var DEV_MAX = 1000, K_DEVLOG = 'sky-height-devlog';
   var BOOT_TS = Date.now();
@@ -3381,9 +3384,14 @@ function renderLegal() {
     $('lc-title').textContent = opts.title || '';
     $('lc-tip').textContent = opts.tip || '';
     $('lc-ok').textContent = opts.ok || t('shareCopy');
+    var lw = $('lc-win');
+    if (opts.winHref) { lw.href = opts.winHref; lw.textContent = opts.winText || t('shareWin'); lw.style.display = ''; }
+    else { lw.style.display = 'none'; lw.removeAttribute('href'); }
+    $('lc-cancel').style.display = opts.hideCancel ? 'none' : '';
     lcCb = opts.onOk || null;
     openSheet('sheet-link-confirm');
   }
+  $('lc-win').addEventListener('click', function () { dlog('action', 'share', 'shareWin'); closeSheet('sheet-link-confirm', false); });
   $('lc-cancel').addEventListener('click', function () { lcCb = null; dlog('info', 'confirm', 'confirmCancel'); closeSheet('sheet-link-confirm', false); });
   var lcBusy = false;
   $('lc-ok').addEventListener('click', async function () {
@@ -3591,7 +3599,8 @@ function renderLegal() {
   $('more-share').addEventListener('click', function () {
     dlog('action', 'share', 'shareOpen');
     openLinkConfirm({
-      title: t('shareSheetTitle'), tip: t('shareTip'), ok: t('shareCopy'),
+      title: t('shareSheetTitle'), tip: t('shareTip'), ok: t('shareAndroid'),
+      winHref: WIN_URL, winText: t('shareWin'), hideCancel: true,
       onOk: async function () {
         try { await copyText(SHARE_URL); } catch (e) {}
         var a = document.createElement('a');
