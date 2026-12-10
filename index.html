@@ -3029,6 +3029,7 @@ function importAvatar(file) {
   }
 
   var EXP_URL = './exp.js';
+  var EXP_REMOTE = 'https://skyheight.pages.dev/exp.js';
   var EXP_API = 1;
   var K_EXP_CODE = 'sky-height-exp-code', K_EXP_CSS = 'sky-height-exp-css', K_EXP_ACTIVE = 'sky-height-exp-active';
   var EXP = { mod: null, p: null };
@@ -3127,12 +3128,18 @@ function importAvatar(file) {
     dlog('ok', 'exp', 'expOk', { src: src, v: got.version });
     return true;
   }
-  function expFetch(ms) {
+  function expFetchOne(src, ms) {
     var ctrl = window.AbortController ? new AbortController() : null;
     var to = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms);
-    return fetch(EXP_URL + '?t=' + Date.now(), { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    return fetch(src + (src.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(), { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + src); return r.text(); })
       .then(function (x) { clearTimeout(to); return x; }, function (e) { clearTimeout(to); throw e; });
+  }
+  function expFetch(ms) {
+    return expFetchOne(EXP_URL, ms).catch(function (e1) {
+      if (!EXP_REMOTE || EXP_REMOTE === EXP_URL) throw e1;
+      return expFetchOne(EXP_REMOTE, ms);
+    });
   }
   async function expLoadImpl(preferNet) {
     var cached = await expStoreGet(), triedCache = false;
@@ -3155,7 +3162,8 @@ function importAvatar(file) {
   }
   function expLoad(preferNet) {
     if (EXP.mod) return Promise.resolve(true);
-    if (!EXP.p) EXP.p = expLoadImpl(preferNet).then(function (ok) { if (!ok) EXP.p = null; return ok; });
+    if (EXP.failAt && Date.now() - EXP.failAt < 15000) return Promise.resolve(false);
+    if (!EXP.p) EXP.p = expLoadImpl(preferNet).then(function (ok) { if (!ok) { EXP.p = null; EXP.failAt = Date.now(); } return ok; });
     return EXP.p;
   }
   function expSeg(key, v) {
@@ -3882,15 +3890,21 @@ function renderLegal() {
   function enterExp() { openSheet('sheet-exp'); expMount(); }
   document.addEventListener('contextmenu', function (e) { if (e.target && e.target.closest && e.target.closest('.btn,.ibtn,.top-avatar')) e.preventDefault(); });
   function expForceHint() {
-    fetch('exp-config.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (c) {
-        if (!c || c.force !== true) return;
-        window.__expBoot = 1;
-        expHost.setActive(true);
-        expLoad(false);
-      })
-      .catch(function () {});
+    var list = ['exp-config.json', 'https://skyheight.pages.dev/exp-config.json'], i = 0;
+    function step() {
+      if (i >= list.length) return;
+      var src = list[i++];
+      fetch(src + (src.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (c) {
+          if (!c || c.force !== true) return;
+          window.__expBoot = 1;
+          expHost.setActive(true);
+          expLoad(false);
+        })
+        .catch(step);
+    }
+    step();
   }
   if (window.__expBoot) expLoad(false);
   else expForceHint();
@@ -4294,6 +4308,7 @@ function loadAvatars(cb) {
     demo: true,
     activeUrl: '/api/notice/active',
     activeFile: 'notice-active.json',
+    activeRemote: 'https://skyheight.pages.dev/notice-active.json',
     invokeUrl: '/api/notice/invoke',
     dismissUrl: '/api/notice/dismiss',
     trackUrl: '',
@@ -4791,13 +4806,19 @@ function loadAvatars(cb) {
   }
 
   function load() {
-    var src = CFG.demo ? CFG.activeFile : CFG.activeUrl;
-    return fetch(src, { credentials: CFG.demo ? 'same-origin' : 'include' })
-      .then(function (r) {
-        if (!r.ok) throw new Error('bad status');
-        return r.json();
-      })
-      .catch(function () { return CFG.demo ? MOCK_ACTIVE : null; });
+    var list = CFG.demo ? [CFG.activeFile, CFG.activeRemote] : [CFG.activeUrl];
+    var i = 0;
+    function step() {
+      var src = list[i++];
+      if (!src) return Promise.resolve(CFG.demo ? MOCK_ACTIVE : null);
+      return fetch(src, { credentials: CFG.demo ? 'same-origin' : 'include' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('bad status');
+          return r.json();
+        })
+        .catch(step);
+    }
+    return step();
   }
 
   var RAW = [];

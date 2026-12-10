@@ -4,7 +4,8 @@ SkyExp.define({
   version: '1.2.0',
   build: 24,
   cfgUrl: 'exp-config.json',
-  date: '2026-12-10',
+  cfgRemote: 'https://skyheight.pages.dev/exp-config.json',
+  date: '2026-12-09',
 
   css: `
 html[data-fx="frost"] .ibtn,html[data-fx="frost"] .top-avatar,html[data-fx="liquid"] .ibtn,html[data-fx="liquid"] .top-avatar{
@@ -953,21 +954,28 @@ html[data-weather="rain"] :is(.zone,.hero,.cell,.more,.hrow,.profile-card,.more-
       } catch (_) {}
       var src = q || M.cfgUrl;
       if (!src) return;
-      var url;
-      try { url = new URL(src, document.baseURI).href; } catch (_) { return; }
-      var ctl = window.AbortController ? new AbortController() : null;
-      var to = setTimeout(function () { if (ctl) ctl.abort(); }, 4000);
-      fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(), { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (c) {
-          clearTimeout(to);
-          if (!c || typeof c !== 'object') return;
-          var v = String(c.version || '');
-          if (v && v === (host.lsGet(K_CFGV) || '')) return;
-          if (v) host.lsSet(K_CFGV, v);
-          cfgApply(c);
-        })
-        .catch(function () { clearTimeout(to); });
+      var list = [src];
+      if (!q && M.cfgRemote && M.cfgRemote !== src) list.push(M.cfgRemote);
+      var idx = 0;
+      function grab() {
+        if (idx >= list.length) return;
+        var cur = list[idx], url;
+        try { url = new URL(cur, document.baseURI).href; } catch (_) { idx++; grab(); return; }
+        var ctl = window.AbortController ? new AbortController() : null;
+        var to = setTimeout(function () { if (ctl) ctl.abort(); }, 4000);
+        fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(), { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (c) {
+            clearTimeout(to);
+            if (!c || typeof c !== 'object') throw new Error('bad');
+            var v = String(c.version || '');
+            if (v && v === (host.lsGet(K_CFGV) || '')) return;
+            if (v) host.lsSet(K_CFGV, v);
+            cfgApply(c);
+          })
+          .catch(function () { clearTimeout(to); idx++; grab(); });
+      }
+      grab();
     }
 
     M._setFx = setFx; M._setCtrl = setCtrl; M._setBtn = setBtn; M._setVis = setVis; M._setFab = setFab; M._setWeather = setWeather; M._askOri = oriAsk;
