@@ -785,6 +785,10 @@ a.btn{text-decoration:none}
   width: 100%; height: 100%;
   object-fit: cover;
 }
+.notice-media.is-auto img {
+  height: auto;
+  object-fit: fill;
+}
 
 .notice-actions {
   display: flex;
@@ -2074,6 +2078,7 @@ zh: {
   var tw = docEl.hasAttribute('data-tw');
   var lang = docEl.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
   var zhPref = tw ? 'tw' : 'zh';
+  try { var lm = lsGet('sky-height-lang-cn'); if ((lm === 'zh' || lm === 'tw') && lang !== 'en') zhPref = lm; if ((lm === 'zh' || lm === 'tw') && lang === 'en') zhPref = lm; } catch (_) {}
   var themePref = 'dusk';
   try { themePref = localStorage.getItem(K_THEME) || 'dusk'; } catch (e) {}
   if (['light', 'dusk', 'dark'].indexOf(themePref) < 0) themePref = 'dusk';
@@ -3236,7 +3241,7 @@ function importAvatar(file) {
   function setLang(l, persist) {
     tw = (l === 'tw'); lang = l === 'en' ? 'en' : 'zh';
     var code = lang === 'en' ? 'en' : (tw ? 'tw' : 'zh');
-    if (lang === 'zh') zhPref = code;
+    if (lang === 'zh') { zhPref = code; if (persist) { try { lsSet('sky-height-lang-cn', code); } catch (_) {} } }
     if (persist) { lsSet(K_LANG, code); dlog('action', 'lang', 'langSet', { v: code }); }
     docEl.setAttribute('data-lang', lang);
     if (tw) docEl.setAttribute('data-tw', '1'); else docEl.removeAttribute('data-tw');
@@ -3271,10 +3276,8 @@ function importAvatar(file) {
     seg.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-v]') || (seg.__targetAt ? seg.__targetAt(e.clientX, e.clientY) : null); if (!b) return;
       var v = b.getAttribute('data-v');
-      if (seg.getAttribute('data-seg') === 'lang') {
-        var next = v === 'en' ? 'en' : (lang === 'en' ? (zhPref || 'zh') : (tw ? 'zh' : 'tw'));
-        setLang(next, true);
-      } else if (seg.getAttribute('data-seg') === 'theme') setTheme(v);
+      if (seg.getAttribute('data-seg') === 'lang') return;
+      if (seg.getAttribute('data-seg') === 'theme') setTheme(v);
       else expSeg(seg.getAttribute('data-seg'), v);
     });
   }
@@ -3352,14 +3355,20 @@ function importAvatar(file) {
 
     seg.__targetAt = targetAt;
 
+    function langNextOf(v){
+      if (v === 'en') return 'en';
+      if (lang === 'en') return zhPref || 'zh';
+      return tw ? 'zh' : 'tw';
+    }
     function activate(btn){
-      if (!btn || lastTarget === btn) return;
+      if (!btn) return;
+      var key = seg.dataset.seg;
+      if (key === 'lang'){ lastTarget = btn; setLang(langNextOf(btn.dataset.v), true); return; }
+      if (lastTarget === btn) return;
       lastTarget = btn;
       if (btn.getAttribute('aria-checked') !== 'true'){
         var v = btn.dataset.v;
-        var key = seg.dataset.seg;
-        if (key === 'lang') setLang(v, true);
-        else if (key === 'theme') setTheme(v);
+        if (key === 'theme') setTheme(v);
         else expSeg(key, v);
       }
     }
@@ -4353,7 +4362,7 @@ function loadAvatars(cb) {
   }
 
   var ACTIONS = {
-    navigate: function (b) {
+    navigate: function (b, ctx) {
       var p = b.params || {};
       var url = String(p.url || '');
       if (!/^(\/|https?:\/\/)/.test(url)) return console.warn('[notice] 非法 url', url);
@@ -4362,6 +4371,16 @@ function loadAvatars(cb) {
         toast(uiT('soon'));
         return;
       }
+
+      // 后端可控：params.dismissAfter=true 时，点击即收起本条公告（dismissRememberHours 缺省 0=永久）
+      var n = ctx && ctx.notice;
+      if (p.dismissAfter && n && !CFG.preview) {
+        var hours = Number(p.dismissRememberHours) || 0;
+        setSnooze(n.id, hours);
+        hide(n);
+        postJSON(CFG.dismissUrl, { noticeId: n.id, rememberHours: hours });
+      }
+
       if (p.target === '_blank') window.open(url, '_blank', 'noopener,noreferrer');
       else location.href = url;
     },
@@ -4496,8 +4515,9 @@ function loadAvatars(cb) {
       try { host = new URL(src, location.href).hostname; } catch (e) { return ''; }
       if (CFG.imageHosts.indexOf(host) < 0) return '';
     }
-    var ratio = MEDIA_RATIOS[m.ratio] || '16/9';
-    return '<div class="notice-media" style="aspect-ratio:' + ratio + '">' +
+    var ratio = MEDIA_RATIOS[m.ratio];
+    return '<div class="notice-media' + (ratio ? '' : ' is-auto') + '"' +
+      (ratio ? ' style="aspect-ratio:' + ratio + '"' : '') + '>' +
       '<img src="' + esc(src) + '" alt="' + esc(m.alt || '') + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
       '</div>';
   }
