@@ -677,6 +677,16 @@ a.btn{text-decoration:none}
 </style>
 <script>(function(){try{if(!window.__expBoot)return;var c=localStorage.getItem('sky-height-exp-css');if(!c)return;var s=document.createElement('style');s.id='exp-style';s.textContent=c;document.head.appendChild(s);}catch(e){}})();</script>
 <style>
+.notice-offline{
+  display:flex;align-items:center;gap:8px;
+  margin:12px 0;padding:12px 16px;border-radius:16px;
+  background:color-mix(in srgb,var(--surface,#1b1f22) 92%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--on-surface,#fff) 8%,transparent);
+}
+.notice-offline-badge{flex:none;padding:2px 8px;border-radius:999px;
+  background:color-mix(in srgb,var(--on-surface,#fff) 12%,transparent);
+  font-size:12px;line-height:1.6;opacity:.85}
+.notice-offline-title{font-size:13.5px;line-height:1.5;opacity:.75}
 #notice-slot { display: block; }
 #notice-slot:empty { display: none; }
 
@@ -4238,72 +4248,6 @@ function loadAvatars(cb) {
 (function () {
   'use strict';
 
-  var MOCK_ACTIVE = {
-    "ok": true,
-    "serverTime": "2026-12-09T18:55:00+08:00",
-    "notices": [
-      {
-        "id": "notice-2026-1209-survey",
-        "placement": "inline",
-        "priority": 10,
-        "theme": {
-          "variant": "info",
-          "density": "normal"
-        },
-        "behavior": {
-          "startCollapsed": true,
-          "autoExpandDelay": 1400,
-          "autoFoldAfter": 10000
-        },
-        "collapsible": true,
-        "badge": "问卷",
-        "title": "SkyHeight 使用体验调研",
-        "content": "3 分钟问卷，聊聊你量身高时最麻烦的那一步。填完可优先体验下一版功能。",
-        "publishTime": "2026-12-09T10:00:00+08:00",
-        "expireTime": "2026-12-31T23:59:59+08:00",
-        "buttons": [
-          {
-            "id": "btn-survey",
-            "text": "填写问卷",
-            "action": "navigate",
-            "params": {
-              "url": "https://example.com/skyheight/survey-2026q4",
-              "target": "_blank"
-            },
-            "style": "primary",
-            "trackId": "survey_open"
-          },
-          {
-            "id": "btn-snooze",
-            "text": "稍后再说",
-            "action": "dismiss",
-            "params": {
-              "rememberHours": 168
-            },
-            "style": "default",
-            "trackId": "survey_snooze"
-          }
-        ],
-        "locales": {
-          "en": {
-            "badge": "Survey",
-            "title": "SkyHeight Experience Survey",
-            "content": "A 3-minute survey about the most annoying step when you measure your height. Finishing it gets you early access to the next version.",
-            "buttons": {
-              "btn-survey": "Start survey",
-              "btn-snooze": "Maybe later"
-            }
-          }
-        }
-      }
-    ],
-    "i18n": {
-      "en": {
-        "soon": "The survey is coming soon."
-      }
-    }
-  };
-
   var CFG = {
     demo: true,
     activeUrl: '/api/notice/active',
@@ -4739,13 +4683,16 @@ function loadAvatars(cb) {
   var UI_TXT = {
     zh: { expand: '展开', collapse: '收起', copied: '已复制', copyFail: '复制失败',
           copyNo: '当前环境不支持复制', actionFail: '操作失败，请重试', netFail: '网络异常，请重试',
+          offline: '当前离线，公告暂无法加载', offlineBadge: '提示',
           soon: '问卷即将发布，敬请期待' },
     tw: { expand: '展開', collapse: '收起', copied: '已複製', copyFail: '複製失敗',
           copyNo: '目前環境不支援複製', actionFail: '操作失敗，請重試', netFail: '網路異常，請重試',
+          offline: '目前離線，公告暫時無法載入', offlineBadge: '提示',
           soon: '問卷即將發布，敬請期待' },
     en: { expand: 'Expand', collapse: 'Collapse', copied: 'Copied', copyFail: 'Copy failed',
           copyNo: 'Copy is not supported here', actionFail: 'Action failed, please retry',
-          netFail: 'Network error, please retry', soon: 'The survey is coming soon.' }
+          netFail: 'Network error, please retry', offline: 'Offline. Notice cannot be loaded.', offlineBadge: 'Notice',
+          soon: 'The survey is coming soon.' }
   };
 
   function uiLang() {
@@ -4810,7 +4757,7 @@ function loadAvatars(cb) {
     var i = 0;
     function step() {
       var src = list[i++];
-      if (!src) return Promise.resolve(CFG.demo ? MOCK_ACTIVE : null);
+      if (!src) return Promise.resolve(null);
       return fetch(src, { credentials: CFG.demo ? 'same-origin' : 'include' })
         .then(function (r) {
           if (!r.ok) throw new Error('bad status');
@@ -4823,8 +4770,23 @@ function loadAvatars(cb) {
 
   var RAW = [];
 
+  function renderOffline() {
+    var slot = document.getElementById('notice-slot');
+    if (!slot) return;
+    while (slot.firstChild) slot.removeChild(slot.firstChild);
+    var el = document.createElement('div');
+    el.id = 'notice-offline';
+    el.className = 'notice-offline';
+    el.innerHTML = '<span class="notice-offline-badge">' + esc(uiT('offlineBadge')) + '</span>' +
+      '<span class="notice-offline-title">' + esc(uiT('offline')) + '</span>';
+    slot.appendChild(el);
+  }
+
   function boot() {
+    var off0 = document.getElementById('notice-offline');
+    if (off0 && off0.parentNode) off0.parentNode.removeChild(off0);
     load().then(function (data) {
+      if (!data) return;
       if (data && data.i18n) {
         Object.keys(data.i18n).forEach(function (l) {
           REMOTE_TXT[l] = REMOTE_TXT[l] || {};
@@ -4883,6 +4845,12 @@ function loadAvatars(cb) {
   }
 
   function relocalize() {
+    var off = document.getElementById('notice-offline');
+    if (off) {
+      var oT = off.querySelector('.notice-offline-title'), oB = off.querySelector('.notice-offline-badge');
+      if (oT) oT.textContent = uiT('offline');
+      if (oB) oB.textContent = uiT('offlineBadge');
+    }
     var seen = {};
     Array.prototype.forEach.call(document.querySelectorAll('.notice'), function (el) {
       var raw = el.__raw;
@@ -4917,6 +4885,10 @@ function loadAvatars(cb) {
   };
 
   langWatch();
+
+  window.addEventListener('online', function () {
+    if (document.getElementById('notice-offline')) boot();
+  });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);
