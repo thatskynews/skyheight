@@ -5,7 +5,7 @@ SkyExp.define({
   build: 24,
   cfgUrl: 'exp-config.json',
   cfgRemote: 'https://skyheight.pages.dev/exp-config.json',
-  date: '2026-12-09',
+  date: '2026-12-10',
 
   css: `
 html[data-fx="frost"] .ibtn,html[data-fx="frost"] .top-avatar,html[data-fx="liquid"] .ibtn,html[data-fx="liquid"] .top-avatar{
