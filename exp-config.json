@@ -1,0 +1,19 @@
+{
+  "version": "winter-2026-demo",
+  "segments": {
+    "weather": "snow",
+    "uiFx": "flat",
+    "ctrlShape": "round",
+    "btnFx": "off",
+    "btnVis": "off",
+    "fabVis": "off"
+  },
+  "params": {
+    "snowCount": 1,
+    "snowSpeed": 1,
+    "pile": 1,
+    "rainRate": 1
+  },
+  "force": true,
+  "until": "2027-02-08"
+}

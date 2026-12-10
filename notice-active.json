@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "serverTime": "2026-12-09T18:55:00+08:00",
+  "notices": [
+    {
+      "id": "notice-2026-1209-survey",
+      "placement": "inline",
+      "priority": 10,
+      "theme": {
+        "variant": "info",
+        "density": "normal"
+      },
+      "behavior": {
+        "startCollapsed": true,
+        "autoExpandDelay": 1400,
+        "autoFoldAfter": 10000
+      },
+      "collapsible": true,
+      "badge": "问卷",
+      "title": "SkyHeight 使用体验调研",
+      "content": "3 分钟问卷，聊聊你量身高时最麻烦的那一步。填完可优先体验下一版功能。",
+      "publishTime": "2026-12-09T10:00:00+08:00",
+      "expireTime": "2026-12-31T23:59:59+08:00",
+      "buttons": [
+        {
+          "id": "btn-survey",
+          "text": "填写问卷",
+          "action": "navigate",
+          "params": {
+            "url": "https://example.com/skyheight/survey-2026q4",
+            "target": "_blank"
+          },
+          "style": "primary",
+          "trackId": "survey_open"
+        },
+        {
+          "id": "btn-snooze",
+          "text": "稍后再说",
+          "action": "dismiss",
+          "params": {
+            "rememberHours": 168
+          },
+          "style": "default",
+          "trackId": "survey_snooze"
+        }
+      ],
+      "locales": {
+        "en": {
+          "badge": "Survey",
+          "title": "SkyHeight Experience Survey",
+          "content": "A 3-minute survey about the most annoying step when you measure your height. Finishing it gets you early access to the next version.",
+          "buttons": {
+            "btn-survey": "Start survey",
+            "btn-snooze": "Maybe later"
+          }
+        }
+      }
+    }
+  ],
+  "i18n": {
+    "en": {
+      "soon": "The survey is coming soon."
+    }
+  }
+}
