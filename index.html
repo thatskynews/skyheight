@@ -735,7 +735,7 @@ a.btn{text-decoration:none}
   color: var(--n-fg, var(--on-surface));
   white-space: normal;
   overflow-wrap: anywhere;
-  word-break: break-word;
+  word-break: break-all;
 }
 
 .notice-clip {
@@ -796,6 +796,28 @@ a.btn{text-decoration:none}
   align-items: center;
   gap: 8px;
 }
+.notice-cd {
+  margin-left: auto;
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12.5px; line-height: 1.45;
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex: none;
+}
+.notice-cd svg { width: 15px; height: 15px; flex: none; opacity: 1; color: #fff; position: relative; top: 0px; }
+.notice-cd i { color: #fff; }
+.notice-cd b { font-weight: 500; font-size: 13px; color: #fff; letter-spacing: .3px; display: inline-block; width: 5.25em; text-align: right; }
+.notice-cd { opacity: .45; margin-right: 10px; position: relative; top: 0; }
+.notice-actions.has-cd { flex-wrap: nowrap; gap: 6px; }
+.notice-actions.has-cd .notice-btn { padding: 0 12px; font-size: 14px; }
+@media (max-width: 380px) {
+  .notice-actions.has-cd { gap: 5px; }
+  .notice-actions.has-cd .notice-btn { padding: 0 9px; font-size: 13px; }
+  .notice-cd { font-size: 12px; gap: 4px; }
+  .notice-cd b { font-size: 12.5px; width: 5.25em; }
+}
+
 .notice-btn {
   position: relative;
   display: inline-flex;
@@ -1854,6 +1876,7 @@ zh: {
   feedbackSheetTitle: '反馈邮件', feedbackTip: '您要给我们发送反馈邮件吗？轻点下方复制邮箱地址即可联系我们。如果可以请在本页点击版本信息 5 次触发调试日志并提交给我们。', feedbackCopy: '复制并打开',
   mailSubject: '光遇身高仪 反馈 v{v} ({b})',
   devLogTitle: '调试日志', devVersion: '版本', devBoot: '启动时间', devUptime: '运行时长',
+  devSince: 'SkyHeight使用',
   devTheme: '主题', devLang: '语言', devViewport: '视口', devDPR: '像素比', devScreen: '屏幕',
   devOnline: '网络', devPlatform: '平台', devUA: 'UA', devStorage: '本地存储', devLogCount: '日志条数',
   devNavLang: '系统语言', devTZ: '时区', devQR: '二维码解码器', devHistory: '历史记录', devEnv: '运行环境',
@@ -1867,7 +1890,7 @@ zh: {
   L_jsErr: '脚本错误：{m} @ {src}', L_rejErr: '未处理的 Promise 异常：{m}',
   L_sheetOpen: '打开面板 {id}', L_sheetClose: '关闭面板 {id}', L_sheetDrag: '下拉关闭 {id}',
   L_btnSettings: '点击设置按钮', L_btnHistory: '点击历史按钮（{n} 条记录）', L_btnHelp: '点击帮助按钮', L_btnAvatar: '点击顶部头像', L_btnExp: '点击实验性功能',
-  L_langSet: '语言 → {v}', L_themeSet: '主题 → {v}',
+  L_langSet: '语言 → {v}', L_themeSet: '主题 → {v}', langConfirm: '再点一次确认切换',
   L_nameEdit: '修改昵称（{n} 字）', L_signEdit: '修改个性签名（{n} 字）',
   L_avBuiltin: '选择内置头像 #{i}', L_avShuffle: '随机更换头像 → #{i}', L_avUpload: '上传头像：{kb} KB · {w}×{h}',
   L_avFail: '头像导入失败：{k} · {type} · 扩展名 {ext} · {kb} KB · {w}×{h}', L_avSave: '长按预览头像 #{i}', L_avSaveDl: '点击下载头像',
@@ -1999,6 +2022,7 @@ zh: {
   feedbackSheetTitle: 'Feedback', feedbackTip: 'Send us a feedback email? Tap Copy below to copy our address. If possible, tap the version row 5 times first to open the debug log and include it in your email.', feedbackCopy: 'Copy & open',
   mailSubject: 'SkyHeight feedback v{v} ({b})',
   devLogTitle: 'Debug Log', devVersion: 'Version', devBoot: 'Booted', devUptime: 'Uptime',
+  devSince: 'SkyHeight usage',
   devTheme: 'Theme', devLang: 'Language', devViewport: 'Viewport', devDPR: 'DPR', devScreen: 'Screen',
   devOnline: 'Network', devPlatform: 'Platform', devUA: 'UA', devStorage: 'localStorage', devLogCount: 'Entries',
   devNavLang: 'System language', devTZ: 'Time zone', devQR: 'QR decoder', devHistory: 'History', devEnv: 'Runtime',
@@ -2012,7 +2036,7 @@ zh: {
   L_jsErr: 'Script error: {m} @ {src}', L_rejErr: 'Unhandled promise rejection: {m}',
   L_sheetOpen: 'Open sheet {id}', L_sheetClose: 'Close sheet {id}', L_sheetDrag: 'Drag-to-close {id}',
   L_btnSettings: 'Tap settings button', L_btnHistory: 'Tap history button ({n} entries)', L_btnHelp: 'Tap help button', L_btnAvatar: 'Tap top avatar', L_btnExp: 'Tap experimental features',
-  L_langSet: 'Language → {v}', L_themeSet: 'Theme → {v}',
+  L_langSet: 'Language → {v}', L_themeSet: 'Theme → {v}', langConfirm: 'Tap again to confirm',
   L_nameEdit: 'Nickname edited ({n} chars)', L_signEdit: 'Signature edited ({n} chars)',
   L_avBuiltin: 'Picked built-in avatar #{i}', L_avShuffle: 'Shuffled avatar → #{i}', L_avUpload: 'Avatar uploaded: {kb} KB · {w}×{h}',
   L_avFail: 'Avatar import failed: {k} · {type} · ext {ext} · {kb} KB · {w}×{h}', L_avSave: 'Long-press preview avatar #{i}', L_avSaveDl: 'Tap download avatar',
@@ -2088,8 +2112,8 @@ zh: {
     return s;
   }
 
-  var TW_PAIRS = '与與 业業 丢丟 个個 临臨 为為 举舉 义義 乐樂 习習 书書 产產 仅僅 从從 仪儀 们們 价價 众眾 优優 会會 传傳 体體 余餘 偿償 储儲 关關 兴興 内內 册冊 写寫 决決 况況 准準 减減 击擊 别別 则則 删刪 务務 动動 区區 协協 单單 卖賣 历歷 压壓 参參 双雙 发發 变變 号號 后後 吗嗎 听聽 启啟 响響 围圍 国國 图圖 场場 声聲 壳殼 处處 备備 复複 头頭 娱娛 实實 审審 对對 寻尋 导導 将將 尝嘗 层層 属屬 岁歲 带帶 帮幫 并並 广廣 库庫 应應 开開 异異 当當 弹彈 归歸 录錄 彻徹 径徑 态態 总總 惯慣 户戶 扩擴 扫掃 执執 护護 报報 担擔 择擇 挂掛 损損 换換 据據 携攜 数數 断斷 无無 旧舊 时時 显顯 暂暫 术術 机機 杂雜 权權 条條 来來 极極 构構 档檔 检檢 欢歡 毕畢 沟溝 没沒 浅淺 测測 浏瀏 润潤 溃潰 滚滾 满滿 点點 热熱 独獨 狱獄 环環 现現 画畫 监監 盖蓋 码碼 础礎 确確 离離 称稱 稳穩 签簽 类類 约約 级級 线線 组組 细細 终終 经經 绑綁 结結 绘繪 给給 络絡 绝絕 统統 继繼 续續 维維 缓緩 编編 缩縮 网網 联聯 脑腦 脚腳 节節 范範 荐薦 获獲 营營 补補 装裝 觉覺 见見 观觀 规規 视視 览覽 触觸 计計 认認 让讓 议議 讯訊 记記 许許 设設 访訪 证證 识識 诉訴 译譯 试試 话話 该該 详詳 语語 误誤 说說 请請 诺諾 读讀 调調 谓謂 谨謹 负負 责責 败敗 账帳 质質 购購 贴貼 费費 资資 赔賠 踪蹤 转轉 轮輪 轻輕 载載 辅輔 辑輯 输輸 达達 迁遷 过過 运運 还還 这這 进進 远遠 违違 连連 适適 选選 递遞 逻邏 遗遺 邮郵 采採 释釋 钮鈕 链鏈 销銷 错錯 键鍵 长長 闭閉 问問 间間 阅閱 阈閾 阶階 际際 险險 随隨 隐隱 隶隸 页頁 顶頂 项項 预預 题題 风風 馈饋 验驗 骤驟 麦麥 齿齒 龄齡 云雲 里裡 张張 戏戲 标標 电電 状狀 于於'.split(' ');
-  var TW_WORDS = [['恢复','恢復'],['回复','回復'],['复原','復原'],['制作','製作'],['关系','關係'],['联系','聯繫'],['日历','日曆'],['复制','複製']];
+  var TW_PAIRS = '与與 业業 丢丟 个個 临臨 为為 举舉 义義 乐樂 习習 书書 产產 仅僅 从從 仪儀 们們 价價 众眾 优優 会會 传傳 体體 余餘 偿償 储儲 关關 兴興 内內 册冊 写寫 决決 况況 准準 减減 击擊 别別 则則 删刪 务務 动動 区區 协協 单單 卖賣 历歷 压壓 参參 双雙 发發 变變 号號 后後 吗嗎 听聽 启啟 响響 围圍 国國 图圖 场場 声聲 壳殼 处處 备備 复複 头頭 娱娛 实實 审審 对對 寻尋 导導 将將 尝嘗 层層 属屬 岁歲 带帶 帮幫 并並 广廣 库庫 应應 开開 异異 当當 弹彈 归歸 录錄 彻徹 径徑 态態 总總 惯慣 户戶 扩擴 扫掃 执執 护護 报報 担擔 择擇 挂掛 损損 换換 据據 携攜 数數 断斷 无無 旧舊 时時 显顯 暂暫 术術 机機 杂雜 权權 条條 来來 极極 构構 档檔 检檢 欢歡 毕畢 沟溝 没沒 浅淺 测測 浏瀏 润潤 溃潰 滚滾 满滿 点點 热熱 独獨 狱獄 环環 现現 画畫 监監 盖蓋 码碼 础礎 确確 离離 称稱 稳穩 签簽 类類 约約 级級 线線 组組 细細 终終 经經 绑綁 结結 绘繪 给給 络絡 绝絕 统統 继繼 续續 维維 缓緩 编編 缩縮 网網 联聯 脑腦 脚腳 节節 范範 荐薦 获獲 营營 补補 装裝 觉覺 见見 观觀 规規 视視 览覽 触觸 计計 认認 让讓 议議 讯訊 记記 许許 设設 访訪 证證 识識 诉訴 译譯 试試 话話 该該 详詳 语語 误誤 说說 请請 诺諾 读讀 调調 谓謂 谨謹 负負 责責 败敗 账帳 质質 购購 贴貼 费費 资資 赔賠 踪蹤 转轉 轮輪 轻輕 载載 辅輔 辑輯 输輸 达達 迁遷 过過 运運 还還 这這 进進 远遠 违違 连連 适適 选選 递遞 逻邏 遗遺 邮郵 采採 释釋 钮鈕 链鏈 销銷 错錯 键鍵 长長 闭閉 问問 间間 阅閱 阈閾 阶階 际際 险險 随隨 隐隱 隶隸 页頁 顶頂 项項 预預 题題 风風 馈饋 验驗 骤驟 麦麥 齿齒 龄齡 云雲 里裡 张張 戏戲 标標 电電 状狀 于於 几幾 谢謝 钟鐘 赠贈 争爭 征徵 愿願 托託 昵暱 爱愛'.split(' ');
+  var TW_WORDS = [['日志','日誌'],['实验性模块','實驗性模組'],['个人信息','個人資料'],['当前离线','當前離線'],['隐私政策','隱私權政策'],['联系我们','聯絡我們'],['配置文件','設定檔'],['应用程序','應用程式'],['清除缓存','清除快取'],['视频通话','視訊'],['文件夹','資料夾'],['手机号','手機號碼'],['数据库','資料庫'],['服务器','伺服器'],['剪贴板','剪貼簿'],['摄像头','鏡頭'],['卸载','解除安裝'],['兼容','相容'],['缓存','快取'],['存储','儲存'],['模块','模組'],['相册','相簿'],['屏幕','螢幕'],['网络','網路'],['连接','連線'],['设置','設定'],['默认','預設'],['信息','資訊'],['文件','檔案'],['加载','載入'],['保存','儲存'],['支持','支援'],['反馈','回饋'],['粘贴','貼上'],['内存','記憶體'],['界面','介面'],['用户','使用者'],['登录','登入'],['账号','帳號'],['短信','簡訊'],['运行','執行'],['在线','線上'],['离线','離線'],['质量','品質'],['帮助','說明'],['程序','程式'],['视频','影片'],['音频','音訊'],['菜单','選單'],['打印','列印'],['光标','游標'],['调研','調查'],['扫描','掃描'],['游戏','遊戲'],['分钟','分鐘'],['谢谢','謝謝'],['数据','資料'],['记录','紀錄'],['导入','匯入'],['导出','匯出'],['登录','登入']];
   var TW_MAP = {}; TW_PAIRS.forEach(function (p) { TW_MAP[p.charAt(0)] = p.charAt(1); });
   var CJK_RE = /[\u4e00-\u9fff]/;
   function s2t(s) {
@@ -2233,6 +2257,25 @@ zh: {
       return n ? (n + ' · ' + names.join(', ')) : '0';
     } catch (e) { return 'n/a'; }
   }
+  var K_FIRST_RUN = 'sky-height-first-run';
+  function firstRunTs() {
+    var v = 0;
+    try { v = parseInt(localStorage.getItem(K_FIRST_RUN), 10) || 0; } catch (e) {}
+    if (!v) v = BOOT_TS;
+    try { localStorage.setItem(K_FIRST_RUN, String(v)); } catch (e) {}
+    return v;
+  }
+  function usageSince() {
+    var start = firstRunTs();
+    var d = new Date(start);
+    var ds = d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate();
+    var a = new Date(start); a.setHours(0, 0, 0, 0);
+    var b = new Date(); b.setHours(0, 0, 0, 0);
+    var days = Math.max(0, Math.round((b - a) / 86400000));
+    if (lang === 'zh') return ds + ' 至今已 ' + days + ' 天';
+    return ds + ' · ' + days + (days === 1 ? ' day' : ' days');
+  }
+
   function devMetaRows() {
     var standalone = false;
     try { standalone = !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches); } catch (e) {}
@@ -2240,6 +2283,7 @@ zh: {
     return [
       [t('devVersion'), CURRENT_VER + ' (' + CURRENT_BUILD + ')'],
       [t('devBoot'), new Date(BOOT_TS).toLocaleString(lang === 'zh' ? (tw ? 'zh-TW' : 'zh-CN') : 'en-US')],
+      [t('devSince'), usageSince()],
       [t('devUptime'), Math.round((Date.now() - BOOT_TS) / 1000) + 's'],
       [t('devTheme'), themePref],
       [t('devLang'), lang === 'zh' && tw ? 'zh-TW' : lang],
@@ -3363,7 +3407,11 @@ function importAvatar(file) {
     function activate(btn){
       if (!btn) return;
       var key = seg.dataset.seg;
-      if (key === 'lang'){ lastTarget = btn; setLang(langNextOf(btn.dataset.v), true); return; }
+      if (key === 'lang'){
+        lastTarget = btn;
+        setLang(langNextOf(btn.dataset.v), true);
+        return;
+      }
       if (lastTarget === btn) return;
       lastTarget = btn;
       if (btn.getAttribute('aria-checked') !== 'true'){
@@ -3378,12 +3426,16 @@ function importAvatar(file) {
       var btn = e.target.closest('button[data-v]');
       if (!btn || !seg.contains(btn)) return;
       pid = e.pointerId;
+      seg.__downAt = Date.now();
+      seg.__downBtn = btn;
+      seg.__downXY = [e.clientX, e.clientY];
       lastTarget = btn;
       try { seg.setPointerCapture(pid); } catch (_) {}
     });
 
     seg.addEventListener('pointermove', function(e){
       if (e.pointerId !== pid) return;
+      if (seg.dataset.seg === 'lang') return;
       activate(targetAt(e.clientX, e.clientY));
     });
 
@@ -3392,6 +3444,13 @@ function importAvatar(file) {
       try { seg.releasePointerCapture(pid); } catch (_) {}
       pid = null;
       if (e.type === 'pointerup'){
+        var held = Date.now() - (seg.__downAt || 0);
+        if (seg.dataset.seg === 'lang'){
+          if (held > 450) return;
+          var d0 = seg.__downXY || [e.clientX, e.clientY];
+          if (Math.abs(e.clientX - d0[0]) > 12 || Math.abs(e.clientY - d0[1]) > 12) return;
+          if (targetAt(e.clientX, e.clientY) !== seg.__downBtn) return;
+        }
         var tb = targetAt(e.clientX, e.clientY);
         activate(tb);
         var sk = seg.dataset.seg;
@@ -4503,6 +4562,48 @@ function loadAvatars(cb) {
     });
   }
 
+  var CD_SVG = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/>' +
+    '<path d="M8 4.4V8.2l2.6 1.6"/></svg>';
+
+  function cdPad(n) { return (n < 10 ? '0' : '') + n; }
+
+  var CD_LIVE = null;
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && CD_LIVE) { try { CD_LIVE(); } catch (e) {} }
+  });
+
+  function bindCountdown(el, notice) {
+    var node = el.querySelector('.notice-cd');
+    if (!node) return;
+    var end = Date.parse(notice.expireTime || '');
+    if (!isFinite(end)) { if (node.parentNode) node.parentNode.removeChild(node); return; }
+    node.innerHTML = CD_SVG + '<b class="notice-cd-v"></b>';
+    var val = node.querySelector('.notice-cd-v');
+    function tick() {
+      var left = end - Date.now();
+      if (!(left > 0)) { node.style.display = 'none'; return; }
+      var tsec = Math.floor(left / 1000);
+      var dd = Math.floor(tsec / 86400);
+      var hh = Math.floor(tsec % 86400 / 3600);
+      var mm = Math.floor(tsec % 3600 / 60);
+      var ss = tsec % 60;
+      var txt = (dd > 0 ? dd + ' ' : '') + cdPad(hh) + ':' + cdPad(mm) + ':' + cdPad(ss);
+      if (val.textContent !== txt) val.textContent = txt;
+    }
+    var timer = null;
+    function loop() {
+      CD_LIVE = tick;
+      tick();
+      if (node.style.display === 'none') return;
+      if (!node.isConnected) return;
+      var now = Date.now();
+      timer = setTimeout(loop, 1000 - (now % 1000) + 6);
+      notice.__cdTimer = timer;
+    }
+    loop();
+  }
+
   var MEDIA_RATIOS = { '16:9': '16/9', '4:3': '4/3', '1:1': '1/1', '3:2': '3/2' };
 
   function mediaBlock(notice) {
@@ -4516,7 +4617,9 @@ function loadAvatars(cb) {
       if (CFG.imageHosts.indexOf(host) < 0) return '';
     }
     var ratio = MEDIA_RATIOS[m.ratio];
-    return '<div class="notice-media' + (ratio ? '' : ' is-auto') + '"' +
+    var wait = Number(m.timeoutMs);
+    if (!(wait >= 1000 && wait <= 60000)) wait = 8000;
+    return '<div class="notice-media' + (ratio ? '' : ' is-auto') + '" data-timeout="' + wait + '"' +
       (ratio ? ' style="aspect-ratio:' + ratio + '"' : '') + '>' +
       '<img src="' + esc(src) + '" alt="' + esc(m.alt || '') + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
       '</div>';
@@ -4546,7 +4649,9 @@ function loadAvatars(cb) {
 
   function clearTimers(notice) {
     (notice.__timers || []).forEach(clearTimeout);
+    (notice.__intervals || []).forEach(clearInterval);
     notice.__timers = [];
+    notice.__intervals = [];
   }
 
   function render(raw) {
@@ -4575,6 +4680,9 @@ function loadAvatars(cb) {
       return '<button type="button" class="notice-btn ' + style + '" data-idx="' + i + '">' + esc(b.text) + '</button>';
     }).join('');
 
+    var cdOn = notice.showCountdown === true && !!notice.expireTime;
+    var cd = cdOn ? '<span class="notice-cd" data-exp="' + esc(notice.expireTime) + '"></span>' : '';
+
     var canCollapse = notice.collapsible !== false;
     var remembered = isCollapsed(notice.id);
     var startFolded = canCollapse && (remembered || behavior.startCollapsed === true);
@@ -4585,7 +4693,7 @@ function loadAvatars(cb) {
       '<div class="notice-clip"><div class="notice-body"><div class="notice-inner">' +
         mediaBlock(notice) +
         (notice.content ? '<div class="notice-content">' + esc(notice.content) + '</div>' : '') +
-        (actions ? '<div class="notice-actions">' + actions + '</div>' : '') +
+        ((actions || cd) ? '<div class="notice-actions' + (cd ? ' has-cd' : '') + '">' + actions + cd + '</div>' : '') +
       '</div></div></div>' +
       (canCollapse
         ? '<button type="button" class="notice-toggle" aria-expanded="' + (openNow ? 'true' : 'false') +
@@ -4629,7 +4737,8 @@ function loadAvatars(cb) {
       var box = img.closest('.notice-media');
       function drop() { if (box && box.parentNode) box.remove(); }
       img.addEventListener('error', drop);
-      setTimeout(function () { if (!img.complete || img.naturalWidth === 0) drop(); }, 8000);
+      var wait = parseInt(box && box.getAttribute('data-timeout'), 10) || 8000;
+      setTimeout(function () { if (!img.complete || img.naturalWidth === 0) drop(); }, wait);
     });
 
     el.__raw = raw;
@@ -4655,6 +4764,8 @@ function loadAvatars(cb) {
         }, expandAt + foldAfter));
       }
     }
+
+    bindCountdown(el, notice);
 
     if (spec.modal) {
       setTimeout(function () {
@@ -4704,15 +4815,18 @@ function loadAvatars(cb) {
     zh: { expand: '展开', collapse: '收起', copied: '已复制', copyFail: '复制失败',
           copyNo: '当前环境不支持复制', actionFail: '操作失败，请重试', netFail: '网络异常，请重试',
           offline: '当前离线，公告暂无法加载', offlineBadge: '提示',
-          soon: '问卷即将发布，敬请期待' },
+          soon: '问卷即将发布，敬请期待',
+          cdLeft: '剩余', cdDay: '天' },
     tw: { expand: '展開', collapse: '收起', copied: '已複製', copyFail: '複製失敗',
           copyNo: '目前環境不支援複製', actionFail: '操作失敗，請重試', netFail: '網路異常，請重試',
           offline: '目前離線，公告暫時無法載入', offlineBadge: '提示',
-          soon: '問卷即將發布，敬請期待' },
+          soon: '問卷即將發布，敬請期待',
+          cdLeft: '剩餘', cdDay: '天' },
     en: { expand: 'Expand', collapse: 'Collapse', copied: 'Copied', copyFail: 'Copy failed',
           copyNo: 'Copy is not supported here', actionFail: 'Action failed, please retry',
           netFail: 'Network error, please retry', offline: 'Offline. Notice cannot be loaded.', offlineBadge: 'Notice',
-          soon: 'The survey is coming soon.' }
+          soon: 'The survey is coming soon.',
+          cdLeft: 'Left', cdDay: 'd' }
   };
 
   function uiLang() {
