@@ -449,6 +449,10 @@ a.btn{text-decoration:none}
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11.5px;line-height:1.65;max-height:46vh;overflow-y:auto;overscroll-behavior:contain}
 .dev-item{display:flex;gap:8px;padding:3px 0;border-bottom:1px dashed color-mix(in srgb, var(--outline) 18%, transparent)}
 .dev-item:last-child{border-bottom:0}
+.dev-item.dev-prev{opacity:.62}
+.dev-prev-head{padding:6px 0 4px;font-size:11px;letter-spacing:.04em;color:var(--text-dim,#888);border-top:1px solid color-mix(in srgb, var(--outline) 30%, transparent);margin-top:4px}
+.dev-prev-head.cur{color:var(--accent,#3b6fe0)}
+.dev-prev-head.warn{color:var(--err,#c0504d)}
 .dev-time{flex:none;color:var(--on-surface-variant);opacity:.75;font-variant-numeric:tabular-nums}
 .dev-tag{flex:none;min-width:46px;text-align:center;border-radius:5px;font-size:10.5px;line-height:1.55;padding:0 4px;color:var(--on-surface-variant);background:var(--surface-high)}
 .dev-msg{flex:1;min-width:0;word-break:break-word;color:var(--on-surface)}
@@ -1891,6 +1895,15 @@ zh: {
   L_sheetOpen: '打开面板 {id}', L_sheetClose: '关闭面板 {id}', L_sheetDrag: '下拉关闭 {id}',
   L_btnSettings: '点击设置按钮', L_btnHistory: '点击历史按钮（{n} 条记录）', L_btnHelp: '点击帮助按钮', L_btnAvatar: '点击顶部头像', L_btnExp: '点击实验性功能',
   L_langSet: '语言 → {v}', L_themeSet: '主题 → {v}', langConfirm: '再点一次确认切换',
+  L_btnExpOn: '实验性功能 → 打开', L_dnOpen: '捐赠页 → 打开', L_dnCancel: '捐赠页 → 取消',
+  L_fxSet: '界面效果 → {v}', L_ctrlSet: '控件效果 → {v}', L_btnFxSet: '按钮动效 → {v}',
+  L_btnVisSet: '按钮视效 → {v}', L_fabVisSet: '重测视钮 → {v}', L_weatherSet: '天气效果 → {v}',
+  L_fxLens: '液态玻璃：{n} 个控件滤镜已生成', L_fxNoLens: '当前环境不支持折射滤镜，已降级为磨砂',
+  L_obShow: '引导页 → 打开',
+  L_prevCrash: '上次会话 · 未正常结束', L_prevClean: '上次会话 · 正常结束', L_prevSuspend: '上次会话 · 后台离开', L_nowHead: '本次会话',
+  L_longTask: '主线程阻塞 {ms}ms', devPrev: '上次运行', devPrevClean: '正常退出', devPrevSuspend: '后台离开', devPrevCrash: '未正常退出', devPrevNone: '无记录', L_obGo: '引导页 → 第 {i} 步', L_obSkip: '引导页 → 跳过',
+  L_obDone: '引导页 → 完成', L_obDesktop: '引导页 → 桌面版入口', L_obTerms: '引导页 → 用户协议',
+  L_dnSwitch: '捐赠平台 → {v}', L_dnGo: '捐赠跳转 → {v}', L_shareWin: '链接面板 → 打开 Windows 版',
   L_nameEdit: '修改昵称（{n} 字）', L_signEdit: '修改个性签名（{n} 字）',
   L_avBuiltin: '选择内置头像 #{i}', L_avShuffle: '随机更换头像 → #{i}', L_avUpload: '上传头像：{kb} KB · {w}×{h}',
   L_avFail: '头像导入失败：{k} · {type} · 扩展名 {ext} · {kb} KB · {w}×{h}', L_avSave: '长按预览头像 #{i}', L_avSaveDl: '点击下载头像',
@@ -2037,6 +2050,15 @@ zh: {
   L_sheetOpen: 'Open sheet {id}', L_sheetClose: 'Close sheet {id}', L_sheetDrag: 'Drag-to-close {id}',
   L_btnSettings: 'Tap settings button', L_btnHistory: 'Tap history button ({n} entries)', L_btnHelp: 'Tap help button', L_btnAvatar: 'Tap top avatar', L_btnExp: 'Tap experimental features',
   L_langSet: 'Language → {v}', L_themeSet: 'Theme → {v}', langConfirm: 'Tap again to confirm',
+  L_btnExpOn: 'Experimental → open', L_dnOpen: 'Donate sheet → open', L_dnCancel: 'Donate sheet → cancel',
+  L_fxSet: 'UI effect → {v}', L_ctrlSet: 'Control style → {v}', L_btnFxSet: 'Button effects → {v}',
+  L_btnVisSet: 'Button look → {v}', L_fabVisSet: 'Re-measure button → {v}', L_weatherSet: 'Weather → {v}',
+  L_fxLens: 'Liquid glass: {n} control filters built', L_fxNoLens: 'Refraction filter unsupported here, fell back to frosted',
+  L_obShow: 'Onboard → open',
+  L_prevCrash: 'Previous session · ended abnormally', L_prevClean: 'Previous session · closed cleanly', L_prevSuspend: 'Previous session · left in background', L_nowHead: 'This session',
+  L_longTask: 'Main thread blocked {ms}ms', devPrev: 'Previous run', devPrevClean: 'clean exit', devPrevSuspend: 'left in background', devPrevCrash: 'abnormal exit', devPrevNone: 'none', L_obGo: 'Onboard → step {i}', L_obSkip: 'Onboard → skip',
+  L_obDone: 'Onboard → done', L_obDesktop: 'Onboard → desktop entry', L_obTerms: 'Onboard → terms',
+  L_dnSwitch: 'Donation platform → {v}', L_dnGo: 'Donation link → {v}', L_shareWin: 'Share sheet → open Windows',
   L_nameEdit: 'Nickname edited ({n} chars)', L_signEdit: 'Signature edited ({n} chars)',
   L_avBuiltin: 'Picked built-in avatar #{i}', L_avShuffle: 'Shuffled avatar → #{i}', L_avUpload: 'Avatar uploaded: {kb} KB · {w}×{h}',
   L_avFail: 'Avatar import failed: {k} · {type} · ext {ext} · {kb} KB · {w}×{h}', L_avSave: 'Long-press preview avatar #{i}', L_avSaveDl: 'Tap download avatar',
@@ -2196,13 +2218,28 @@ zh: {
   var DEV_LOGS = [];
   try {
     var _old = JSON.parse(sessionStorage.getItem(K_DEVLOG) || '[]');
-    if (Array.isArray(_old)) DEV_LOGS = _old.slice(-DEV_MAX);
+    if (Array.isArray(_old)) { DEV_LOGS = _old.slice(-DEV_MAX); DEV_LOGS.forEach(scrubEntry); }
   } catch (e) {}
+  var K_TAIL = 'sky-height-devlog-tail', K_TAIL_INFO = 'sky-height-devlog-tail-info';
+  var PREV_TAIL = null;
+  var SESS_INFO = { t: BOOT_TS, v: CURRENT_VER, b: CURRENT_BUILD, booted: false, clean: false };
+  try {
+    var _pi = JSON.parse(localStorage.getItem(K_TAIL_INFO) || 'null');
+    var _pt = JSON.parse(localStorage.getItem(K_TAIL) || '[]');
+    if (_pi && Array.isArray(_pt) && _pt.length) { PREV_TAIL = { i: _pi, l: _pt.slice(-40) }; PREV_TAIL.l.forEach(scrubEntry); }
+  } catch (e) {}
+  function tailSave() {
+    try {
+      localStorage.setItem(K_TAIL, JSON.stringify(DEV_LOGS.slice(-40)));
+      localStorage.setItem(K_TAIL_INFO, JSON.stringify(SESS_INFO));
+    } catch (e) {}
+  }
   var devSaveTimer = null;
   function devSave() {
     clearTimeout(devSaveTimer);
     devSaveTimer = setTimeout(function () {
       try { sessionStorage.setItem(K_DEVLOG, JSON.stringify(DEV_LOGS.slice(-1000))); } catch (e) {}
+      tailSave();
     }, 400);
   }
   function p2(n) { return (n < 10 ? '0' : '') + n; }
@@ -2217,14 +2254,31 @@ zh: {
       var v = e.p[x];
       p[x] = (typeof v === 'string' && v.charAt(0) === '@') ? t(v.slice(1)) : v;
     }
-    return t('L_' + e.k, p);
+    var s = t('L_' + e.k, p);
+    if (s === 'L_' + e.k) { var kv = []; for (var q in p) kv.push(q + '=' + p[q]); return e.k + (kv.length ? ' (' + kv.join(', ') + ')' : ''); }
+    return scrubUrl(s);
+  }
+  function scrubUrl(x) {
+    if (x == null) return x;
+    return String(x).replace(/https?:\/\/[^\s'"`)<>]+/gi, function (m) {
+      var f = m.replace(/^[a-z]+:\/\//i, '').split('?')[0].split('#')[0].split('/').pop();
+      return '远端/' + (f || 'res');
+    });
+  }
+  function scrubEntry(e) {
+    if (!e) return e;
+    if (e.m) e.m = scrubUrl(e.m);
+    if (e.p) { for (var k in e.p) { if (typeof e.p[k] === 'string') e.p[k] = scrubUrl(e.p[k]); } }
+    return e;
   }
   function dlog(level, tag, key, params) {
     var e = { t: Date.now(), l: level || 'info', g: tag || 'app' };
     if (key) { e.k = key; e.p = params || {}; } else { e.m = String(params == null ? '' : params); }
+    scrubEntry(e);
     DEV_LOGS.push(e);
     if (DEV_LOGS.length > DEV_MAX) DEV_LOGS.shift();
     devSave();
+    if (e.l === 'err') tailSave();
     if (openSheetId === 'sheet-devlog') appendDevLogRow(e);
   }
   function dlogRaw(level, tag, msg) { dlog(level, tag, null, msg); }
@@ -2241,10 +2295,41 @@ zh: {
     box.appendChild(devLogRow(e));
     if (nearBottom) box.scrollTop = box.scrollHeight;
   }
+  function prevKind(i) {
+    if (!i || !i.booted) return 'crash';
+    if (!i.clean) return 'crash';
+    return i.suspend ? 'suspend' : 'clean';
+  }
+  function prevLabel(i) {
+    var k = prevKind(i);
+    return k === 'clean' ? t('L_prevClean') : (k === 'suspend' ? t('L_prevSuspend') : t('L_prevCrash'));
+  }
+  function prevText() {
+    if (!PREV_TAIL) return t('devPrevNone');
+    var k = prevKind(PREV_TAIL.i);
+    var dt = new Date(PREV_TAIL.i.t || 0).toLocaleString(lang === 'zh' ? (tw ? 'zh-TW' : 'zh-CN') : 'en-US');
+    return dt + ' · ' + (k === 'clean' ? t('devPrevClean') : (k === 'suspend' ? t('devPrevSuspend') : t('devPrevCrash')));
+  }
+  function renderPrevTail(box) {
+    if (!PREV_TAIL) return;
+    var i = PREV_TAIL.i || {};
+    var h = document.createElement('div');
+    h.className = 'dev-prev-head ' + (prevKind(i) === 'crash' ? 'warn' : '');
+    h.textContent = prevLabel(i) + ' · ' + fmtTime(i.t || 0) + ' · v' + (i.v || '?') + ' (' + (i.b || '?') + ')';
+    box.appendChild(h);
+    var frag = document.createDocumentFragment();
+    PREV_TAIL.l.forEach(function (e) { var d = devLogRow(e); d.classList.add('dev-prev'); frag.appendChild(d); });
+    box.appendChild(frag);
+    var sp = document.createElement('div');
+    sp.className = 'dev-prev-head cur';
+    sp.textContent = t('L_nowHead') + ' · v' + CURRENT_VER + ' (' + CURRENT_BUILD + ')';
+    box.appendChild(sp);
+  }
   function renderDevLogs() {
     var box = $('dev-log'); if (!box) return;
     box.innerHTML = '';
-    if (!DEV_LOGS.length) { box.innerHTML = '<div class="dev-empty">' + esc(t('devEmpty')) + '</div>'; return; }
+    renderPrevTail(box);
+    if (!DEV_LOGS.length) { var em = document.createElement('div'); em.className = 'dev-empty'; em.textContent = t('devEmpty'); box.appendChild(em); return; }
     var frag = document.createDocumentFragment();
     DEV_LOGS.forEach(function (e) { frag.appendChild(devLogRow(e)); });
     box.appendChild(frag);
@@ -2268,12 +2353,15 @@ zh: {
   function usageSince() {
     var start = firstRunTs();
     var d = new Date(start);
-    var ds = d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate();
+    function pad2(n) { return (n < 10 ? '0' : '') + n; }
+    var yy = d.getFullYear(), mo = pad2(d.getMonth() + 1), da = pad2(d.getDate());
+    var dsZh = yy + '/' + mo + '/' + da;
+    var dsEn = mo + '/' + da + '/' + yy;
     var a = new Date(start); a.setHours(0, 0, 0, 0);
     var b = new Date(); b.setHours(0, 0, 0, 0);
     var days = Math.max(0, Math.round((b - a) / 86400000));
-    if (lang === 'zh') return ds + ' 至今已 ' + days + ' 天';
-    return ds + ' · ' + days + (days === 1 ? ' day' : ' days');
+    if (lang === 'zh') return dsZh + ' 至今已 ' + days + ' 天';
+    return dsEn + ' · ' + days + (days === 1 ? ' day' : ' days');
   }
 
   function devMetaRows() {
@@ -2299,6 +2387,7 @@ zh: {
       [t('devHistory'), getHistory().length + ' / ' + HMAX],
       [t('devStorage'), storageSummary()],
       [t('devLogCount'), DEV_LOGS.length + ' / ' + DEV_MAX],
+      [t('devPrev'), prevText()],
       [t('devUA'), navigator.userAgent]
     ];
   }
@@ -2316,6 +2405,25 @@ zh: {
     DEV_LOGS.forEach(function (e) { lines.push('[' + fmtTime(e.t) + '][' + e.l + '][' + e.g + '] ' + logMsg(e)); });
     return lines.join('\n');
   }
+  var LT_CNT = 0;
+  try {
+    if (window.PerformanceObserver && PerformanceObserver.supportedEntryTypes && PerformanceObserver.supportedEntryTypes.indexOf('longtask') >= 0) {
+      new PerformanceObserver(function (list) {
+        list.getEntries().forEach(function (en) {
+          if (en.duration < 150 || LT_CNT >= 40) return;
+          LT_CNT++;
+          dlog('warn', 'block', 'longTask', { ms: Math.round(en.duration) });
+        });
+      }).observe({ entryTypes: ['longtask'] });
+    }
+  } catch (e) {}
+  function sessClean() {
+    SESS_INFO.clean = true;
+    clearTimeout(devSaveTimer);
+    tailSave();
+  }
+  window.addEventListener('pagehide', sessClean);
+  window.addEventListener('beforeunload', sessClean);
   window.addEventListener('error', function (ev) {
     dlog('err', 'js', 'jsErr', { m: ev.message || 'error', src: String(ev.filename || '').split('/').pop() + ':' + (ev.lineno || 0) + ':' + (ev.colno || 0) });
   });
@@ -2323,7 +2431,11 @@ zh: {
     var r = ev.reason;
     dlog('err', 'promise', 'rejErr', { m: (r && r.message) || String(r) });
   });
-  document.addEventListener('visibilitychange', function () { dlog('info', 'lifecycle', 'vis', { s: document.visibilityState }); });
+  document.addEventListener('visibilitychange', function () {
+    dlog('info', 'lifecycle', 'vis', { s: document.visibilityState });
+    if (document.visibilityState === 'hidden') { SESS_INFO.suspend = true; sessClean(); }
+    else if (SESS_INFO.suspend) { SESS_INFO.suspend = false; tailSave(); }
+  });
   window.addEventListener('online', function () { dlog('info', 'lifecycle', 'online'); });
   window.addEventListener('offline', function () { dlog('warn', 'lifecycle', 'offline'); });
   function toast(msg, kind) {
@@ -3221,7 +3333,7 @@ function importAvatar(file) {
   }
   function expLoad(preferNet) {
     if (EXP.mod) return Promise.resolve(true);
-    if (EXP.failAt && Date.now() - EXP.failAt < 15000) return Promise.resolve(false);
+    if (EXP.failAt && Date.now() - EXP.failAt < 4000) return Promise.resolve(false);
     if (!EXP.p) EXP.p = expLoadImpl(preferNet).then(function (ok) { if (!ok) { EXP.p = null; EXP.failAt = Date.now(); } return ok; });
     return EXP.p;
   }
@@ -3293,6 +3405,8 @@ function importAvatar(file) {
     document.title = tw ? s2t(t('docTitle')) : t('docTitle');
     translateStatic(); renderStatus(); renderResult(); renderHistory(); renderSettings(); renderProfile();
     renderLegal(); renderChangelog(); updateMoreLabels();
+    if ($('dev-meta')) renderDevMeta();
+    if ($('dev-log')) renderDevLogs();
     if (EXP.mod && EXP.mod.onLang) { try { EXP.mod.onLang(expHost); } catch (e) {} }
     twApply();
   }
@@ -4036,6 +4150,8 @@ function renderLegal() {
   });
   $('dev-clear').addEventListener('click', function () {
     DEV_LOGS.length = 0;
+    PREV_TAIL = null;
+    try { localStorage.removeItem(K_TAIL); localStorage.removeItem(K_TAIL_INFO); } catch (e) {}
     renderDevLogs();
     dlog('info', 'devlog', 'devClear');
     renderDevMeta();
@@ -4199,6 +4315,8 @@ function renderLegal() {
     b: CURRENT_BUILD,
     ms: Math.round((window.performance && performance.now ? performance.now() : 0) - BOOT_PERF)
   });
+  SESS_INFO.booted = true;
+  tailSave();
   dlogRaw('info', 'env', navigator.userAgent);
 
 var avatarsState = 0, avatarCbs = [];
@@ -4916,11 +5034,21 @@ function loadAvatars(cb) {
     slot.appendChild(el);
   }
 
+  var noticeLoaded = false, noticeTryAt = 0;
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden || noticeLoaded || CFG.preview) return;
+    if (Date.now() - noticeTryAt < 60000) return;
+    noticeTryAt = Date.now();
+    boot();
+  });
+
   function boot() {
     var off0 = document.getElementById('notice-offline');
     if (off0 && off0.parentNode) off0.parentNode.removeChild(off0);
+    noticeTryAt = Date.now();
     load().then(function (data) {
       if (!data) return;
+      noticeLoaded = true;
       if (data && data.i18n) {
         Object.keys(data.i18n).forEach(function (l) {
           REMOTE_TXT[l] = REMOTE_TXT[l] || {};
