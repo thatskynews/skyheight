@@ -1,5 +1,5 @@
 {
-  "version": "card-2026-12-13-v17",
+  "version": "card-2026-12-13-v20",
   "schema": 2,
   "fonts": {
     "latin": "SkyLatin, Roboto, -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", sans-serif",
@@ -44,365 +44,6 @@
     }
   },
   "cards": [
-    {
-      "id": "sky",
-      "style": {
-        "size": {
-          "w": 1080,
-          "h": 1440
-        },
-        "radius": 0,
-        "layers": [
-          {
-            "type": "bg",
-            "mode": "gradient",
-            "angle": 160,
-            "stops": [
-              [
-                "0",
-                "#0a1830"
-              ],
-              [
-                "0.55",
-                "#123a6b"
-              ],
-              [
-                "1",
-                "#0b1f3f"
-              ]
-            ],
-            "fallback": "#0b1c3a",
-            "src": "",
-            "fit": "cover"
-          },
-          {
-            "type": "avatar",
-            "size": 176,
-            "y": 356,
-            "shape": "circle",
-            "fit": "cover",
-            "ring": "#7FB2FF",
-            "ringWidth": 4
-          },
-          {
-            "type": "text",
-            "font": "latin",
-            "tpl": "SkyHeight",
-            "size": 44,
-            "weight": 700,
-            "color": "#FFFFFF",
-            "y": 120
-          },
-          {
-            "type": "text",
-            "font": "ui",
-            "tpl": "光遇身高仪 · 扫一扫测身高",
-            "size": 28,
-            "weight": 500,
-            "color": "#8FB6EE",
-            "y": 178
-          },
-          {
-            "type": "text",
-            "font": "latin",
-            "tpl": "{v}",
-            "size": 260,
-            "weight": 700,
-            "color": "#FFFFFF",
-            "y": 672,
-            "decimals": 3
-          },
-          {
-            "type": "text",
-            "font": "ui",
-            "tpl": "{level}",
-            "size": 68,
-            "weight": 600,
-            "color": "#FFFFFF",
-            "y": 868
-          },
-          {
-            "type": "text",
-            "font": "latin",
-            "tpl": "最高 {max} · 最低 {min}",
-            "size": 34,
-            "weight": 500,
-            "color": "#8FB6EE",
-            "y": 950
-          },
-          {
-            "type": "line",
-            "y": 1036,
-            "span": 240,
-            "width": 2,
-            "color": "rgba(255,255,255,0.16)"
-          },
-          {
-            "type": "text",
-            "font": "latin",
-            "tpl": "{y}.{m}.{d}",
-            "size": 30,
-            "weight": 500,
-            "color": "#8FA8CC",
-            "y": 1096
-          },
-          {
-            "type": "image",
-            "src": "",
-            "size": 200,
-            "y": 1214,
-            "fit": "contain"
-          },
-          {
-            "type": "text",
-            "font": "latin",
-            "tpl": "cutt.ly/skyheight",
-            "size": 28,
-            "weight": 400,
-            "color": "#7C93B5",
-            "y": 1372
-          }
-        ]
-      }
-    },
-    {
-      "id": "paper",
-      "style": {
-        "size": {
-          "w": 1080,
-          "h": 1350
-        },
-        "radius": 0,
-        "layers": [
-          {
-            "type": "bg",
-            "mode": "gradient",
-            "angle": 165,
-            "stops": [
-              [
-                "0",
-                "#F8F3E8"
-              ],
-              [
-                "1",
-                "#EADFCA"
-              ]
-            ],
-            "fallback": "#F7F2E7",
-            "src": "",
-            "fit": "cover"
-          },
-          {
-            "type": "avatar",
-            "size": 168,
-            "y": 340,
-            "shape": "circle",
-            "fit": "cover",
-            "ring": "#C9A227",
-            "ringWidth": 3
-          },
-          {
-            "type": "text",
-            "font": "latin",
-            "tpl": "SkyHeight",
-            "size": 42,
-            "weight": 700,
-            "color": "#2E4A63",
-            "y": 116
-          },
-          {
-            "type": "text",
-            "font": "ui",
-            "tpl": "光遇身高仪",
-            "size": 26,
-            "weight": 500,
-            "color": "#9C8A6A",
-            "y": 172
-          },
-          {
-            "type": "text",
-            "font": "latin",
-            "tpl": "{v}",
-            "size": 248,
-            "weight": 700,
-            "color": "#2E4A63",
-            "y": 652,
-            "decimals": 3
-          },
-          {
-            "type": "text",
-            "font": "ui",
-            "tpl": "{level}",
-            "size": 64,
-            "weight": 600,
-            "color": "#2E4A63",
-            "y": 844
-          },
-          {
-            "type": "text",
-            "font": "latin",
-            "tpl": "最高 {max} · 最低 {min}",
-            "size": 32,
-            "weight": 500,
-            "color": "#9C8A6A",
-            "y": 922
-          },
-          {
-            "type": "line",
-            "y": 1006,
-            "span": 260,
-            "width": 2,
-            "color": "rgba(46,74,99,0.18)"
-          },
-          {
-            "type": "text",
-            "font": "latin",
-            "tpl": "{y}.{m}.{d}",
-            "size": 28,
-            "weight": 500,
-            "color": "#A2937B",
-            "y": 1064
-          },
-          {
-            "type": "image",
-            "src": "",
-            "size": 190,
-            "y": 1180,
-            "fit": "contain"
-          },
-          {
-            "type": "text",
-            "font": "latin",
-            "tpl": "cutt.ly/skyheight",
-            "size": 26,
-            "weight": 400,
-            "color": "#B3A791",
-            "y": 1330
-          }
-        ]
-      }
-    },
-    {
-      "id": "night",
-      "style": {
-        "size": {
-          "w": 1080,
-          "h": 1920
-        },
-        "radius": 0,
-        "layers": [
-          {
-            "type": "bg",
-            "mode": "gradient",
-            "angle": 180,
-            "stops": [
-              [
-                "0",
-                "#0B0F1A"
-              ],
-              [
-                "0.6",
-                "#16203a"
-              ],
-              [
-                "1",
-                "#090C15"
-              ]
-            ],
-            "fallback": "#0B0F1A",
-            "src": "",
-            "fit": "cover"
-          },
-          {
-            "type": "avatar",
-            "size": 140,
-            "y": 316,
-            "shape": "circle",
-            "fit": "cover",
-            "ring": "#D8B45C",
-            "ringWidth": 3
-          },
-          {
-            "type": "text",
-            "font": "latin",
-            "tpl": "SkyHeight",
-            "size": 34,
-            "weight": 700,
-            "color": "#FFFFFF",
-            "y": 108
-          },
-          {
-            "type": "text",
-            "font": "ui",
-            "tpl": "光遇身高仪",
-            "size": 22,
-            "weight": 500,
-            "color": "#7E8BA6",
-            "y": 160
-          },
-          {
-            "type": "text",
-            "font": "latin",
-            "tpl": "{v}",
-            "size": 196,
-            "weight": 700,
-            "color": "#F4E3B2",
-            "y": 640,
-            "decimals": 3
-          },
-          {
-            "type": "text",
-            "font": "ui",
-            "tpl": "{level}",
-            "size": 56,
-            "weight": 600,
-            "color": "#FFFFFF",
-            "y": 826
-          },
-          {
-            "type": "text",
-            "font": "latin",
-            "tpl": "最高 {max} · 最低 {min}",
-            "size": 28,
-            "weight": 500,
-            "color": "#9AA7BF",
-            "y": 900
-          },
-          {
-            "type": "line",
-            "y": 980,
-            "span": 240,
-            "width": 2,
-            "color": "rgba(255,255,255,0.14)"
-          },
-          {
-            "type": "text",
-            "font": "latin",
-            "tpl": "{y}.{m}.{d}",
-            "size": 26,
-            "weight": 500,
-            "color": "#9AA7BF",
-            "y": 1036
-          },
-          {
-            "type": "image",
-            "src": "",
-            "size": 150,
-            "y": 1260,
-            "fit": "contain"
-          },
-          {
-            "type": "text",
-            "font": "latin",
-            "tpl": "cutt.ly/skyheight",
-            "size": 24,
-            "weight": 400,
-            "color": "#7E8BA6",
-            "y": 1400
-          }
-        ]
-      }
-    },
     {
       "id": "postcard",
       "style": {
@@ -1038,6 +679,764 @@
             "y": 1397.6,
             "ls": 2.4,
             "align": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "forest-sky",
+      "style": {
+        "size": {
+          "w": 1920,
+          "h": 1080
+        },
+        "radius": 0,
+        "layers": [
+          {
+            "type": "bg",
+            "mode": "image",
+            "src": "https://skyheight.pages.dev/skycard2.png",
+            "fallbackSrc": "skycard2.png",
+            "fit": "cover",
+            "fallback": "#5a4310"
+          },
+          {
+            "type": "bg",
+            "mode": "gradient",
+            "angle": 90,
+            "holes": [
+              {
+                "x": 190,
+                "y": 246.667,
+                "rx": 306.667,
+                "ry": 306.667,
+                "soft": 0.5
+              }
+            ],
+            "stops": [
+              [
+                0,
+                "rgba(24,14,3,.5)"
+              ],
+              [
+                0.26,
+                "rgba(24,14,3,0)"
+              ],
+              [
+                0.5,
+                "rgba(24,14,3,0)"
+              ],
+              [
+                0.74,
+                "rgba(24,14,3,.55)"
+              ],
+              [
+                1,
+                "rgba(18,10,2,.9)"
+              ]
+            ]
+          },
+          {
+            "type": "avatar",
+            "x": 1766,
+            "y": 213.333,
+            "size": 176.0,
+            "shape": "circle",
+            "fit": "cover",
+            "ring": "#FFF6DC",
+            "ringWidth": 4.0,
+            "shadow": {
+              "color": "rgba(40,22,0,0.45)",
+              "blur": 24.0,
+              "dy": 8.0
+            }
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "size": 53.333,
+            "weight": 500,
+            "color": "#FFF6DC",
+            "x": 1674,
+            "y": 184.0,
+            "align": "right",
+            "bind": "name",
+            "tpl": "",
+            "shadow": {
+              "color": "rgba(40,22,0,0.55)",
+              "blur": 16.0,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "size": 30.667,
+            "weight": 300,
+            "color": "rgba(255,246,220,.88)",
+            "x": 1674,
+            "y": 245.333,
+            "align": "right",
+            "bind": "sign",
+            "tpl": "",
+            "ls": 2.667,
+            "shadow": {
+              "color": "rgba(40,22,0,0.55)",
+              "blur": 13.333,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "size": 34.667,
+            "weight": 300,
+            "color": "#FFF6DC",
+            "x": 88,
+            "y": 880.0,
+            "align": "left",
+            "tpl": "当前身高",
+            "ls": 12.0,
+            "shadow": {
+              "color": "rgba(40,22,0,0.5)",
+              "blur": 13.333,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "shape",
+            "x": 262,
+            "y": 880.0,
+            "w": 13.333,
+            "h": 13.333,
+            "fill": "#ffd98a",
+            "anchor": "center",
+            "anchorY": "center",
+            "shape": "ellipse",
+            "shadow": {
+              "color": "rgba(40,22,0,0.4)",
+              "blur": 13.333,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "size": 37.333,
+            "weight": 600,
+            "color": "#ffe29a",
+            "x": 284,
+            "y": 880.0,
+            "align": "left",
+            "tpl": "{level}",
+            "ls": 1.333,
+            "shadow": {
+              "color": "rgba(40,22,0,0.55)",
+              "blur": 13.333,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "size": 266.667,
+            "weight": 700,
+            "color": "#FFFFFF",
+            "x": 80,
+            "y": 1066.667,
+            "align": "left",
+            "tpl": "{v}",
+            "ls": 2.667,
+            "shadow": {
+              "color": "rgba(40,22,0,0.55)",
+              "blur": 53.333,
+              "dy": 8.0
+            },
+            "decimals": 3
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "size": 29.333,
+            "weight": 300,
+            "color": "rgba(255,246,220,.82)",
+            "x": 88,
+            "y": 1229.333,
+            "align": "left",
+            "tpl": "最高值",
+            "ls": 5.333,
+            "shadow": {
+              "color": "rgba(40,22,0,0.5)",
+              "blur": 10.667,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "size": 64.0,
+            "weight": 500,
+            "color": "#FFF6DC",
+            "x": 88,
+            "y": 1298.667,
+            "align": "left",
+            "tpl": "{max}",
+            "shadow": {
+              "color": "rgba(40,22,0,0.5)",
+              "blur": 16.0,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "shape",
+            "x": 326,
+            "y": 1205.333,
+            "w": 2.0,
+            "h": 128.0,
+            "fill": "rgba(255,246,220,.3)",
+            "anchor": "left",
+            "anchorY": "top"
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "size": 29.333,
+            "weight": 300,
+            "color": "rgba(255,246,220,.82)",
+            "x": 358,
+            "y": 1229.333,
+            "align": "left",
+            "tpl": "最低值",
+            "ls": 5.333,
+            "shadow": {
+              "color": "rgba(40,22,0,0.5)",
+              "blur": 10.667,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "size": 64.0,
+            "weight": 500,
+            "color": "#FFF6DC",
+            "x": 358,
+            "y": 1298.667,
+            "align": "left",
+            "tpl": "{min}",
+            "shadow": {
+              "color": "rgba(40,22,0,0.5)",
+              "blur": 16.0,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "shape",
+            "x": 596,
+            "y": 1205.333,
+            "w": 2.0,
+            "h": 128.0,
+            "fill": "rgba(255,246,220,.3)",
+            "anchor": "left",
+            "anchorY": "top"
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "size": 29.333,
+            "weight": 300,
+            "color": "rgba(255,246,220,.82)",
+            "x": 628,
+            "y": 1229.333,
+            "align": "left",
+            "tpl": "身高系数",
+            "ls": 5.333,
+            "shadow": {
+              "color": "rgba(40,22,0,0.5)",
+              "blur": 10.667,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "size": 64.0,
+            "weight": 500,
+            "color": "#FFF6DC",
+            "x": 628,
+            "y": 1298.667,
+            "align": "left",
+            "tpl": "{h}",
+            "shadow": {
+              "color": "rgba(40,22,0,0.5)",
+              "blur": 16.0,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "shape",
+            "x": 866,
+            "y": 1205.333,
+            "w": 2.0,
+            "h": 128.0,
+            "fill": "rgba(255,246,220,.3)",
+            "anchor": "left",
+            "anchorY": "top"
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "size": 29.333,
+            "weight": 300,
+            "color": "rgba(255,246,220,.82)",
+            "x": 898,
+            "y": 1229.333,
+            "align": "left",
+            "tpl": "体型基准",
+            "ls": 5.333,
+            "shadow": {
+              "color": "rgba(40,22,0,0.5)",
+              "blur": 10.667,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "size": 64.0,
+            "weight": 500,
+            "color": "#FFF6DC",
+            "x": 898,
+            "y": 1298.667,
+            "align": "left",
+            "tpl": "{sc}",
+            "shadow": {
+              "color": "rgba(40,22,0,0.5)",
+              "blur": 16.0,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "shape",
+            "x": 1514,
+            "y": 1205.333,
+            "w": 2.0,
+            "h": 128.0,
+            "fill": "rgba(255,246,220,.3)",
+            "anchor": "left",
+            "anchorY": "top"
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "size": 29.333,
+            "weight": 300,
+            "color": "rgba(255,246,220,.82)",
+            "x": 1836,
+            "y": 1229.333,
+            "align": "right",
+            "tpl": "SkyHeight",
+            "ls": 5.333,
+            "shadow": {
+              "color": "rgba(40,22,0,0.5)",
+              "blur": 10.667,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "size": 64.0,
+            "weight": 500,
+            "color": "#FFF6DC",
+            "x": 1832,
+            "y": 1298.667,
+            "align": "right",
+            "tpl": "{y}.{m}.{d}",
+            "shadow": {
+              "color": "rgba(40,22,0,0.5)",
+              "blur": 16.0,
+              "dy": 2.667
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "forest-guangyu",
+      "style": {
+        "size": {
+          "w": 1920,
+          "h": 1080
+        },
+        "radius": 0,
+        "layers": [
+          {
+            "type": "bg",
+            "mode": "image",
+            "src": "https://skyheight.pages.dev/skycard3.png",
+            "fallbackSrc": "skycard3.png",
+            "fit": "cover",
+            "fallback": "#5a4310"
+          },
+          {
+            "type": "bg",
+            "mode": "gradient",
+            "angle": 90,
+            "holes": [
+              {
+                "x": 1750,
+                "y": 1306.667,
+                "rx": 360.0,
+                "ry": 200.0,
+                "soft": 0.55
+              }
+            ],
+            "stops": [
+              [
+                0,
+                "rgba(24,14,3,.5)"
+              ],
+              [
+                0.26,
+                "rgba(24,14,3,0)"
+              ],
+              [
+                0.5,
+                "rgba(24,14,3,0)"
+              ],
+              [
+                0.74,
+                "rgba(24,14,3,.55)"
+              ],
+              [
+                1,
+                "rgba(18,10,2,.9)"
+              ]
+            ]
+          },
+          {
+            "type": "avatar",
+            "x": 154,
+            "y": 213.333,
+            "size": 176.0,
+            "shape": "circle",
+            "fit": "cover",
+            "ring": "#FFF6DC",
+            "ringWidth": 4.0,
+            "shadow": {
+              "color": "rgba(40,22,0,0.45)",
+              "blur": 24.0,
+              "dy": 8.0
+            }
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "size": 53.333,
+            "weight": 500,
+            "color": "#FFF6DC",
+            "x": 246,
+            "y": 184.0,
+            "align": "left",
+            "bind": "name",
+            "tpl": "",
+            "shadow": {
+              "color": "rgba(40,22,0,0.55)",
+              "blur": 16.0,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "size": 30.667,
+            "weight": 300,
+            "color": "rgba(255,246,220,.88)",
+            "x": 246,
+            "y": 245.333,
+            "align": "left",
+            "bind": "sign",
+            "tpl": "",
+            "ls": 2.667,
+            "shadow": {
+              "color": "rgba(40,22,0,0.55)",
+              "blur": 13.333,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "size": 34.667,
+            "weight": 300,
+            "color": "#FFF6DC",
+            "x": 88,
+            "y": 880.0,
+            "align": "left",
+            "tpl": "当前身高",
+            "ls": 12.0,
+            "shadow": {
+              "color": "rgba(40,22,0,0.5)",
+              "blur": 13.333,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "shape",
+            "x": 262,
+            "y": 880.0,
+            "w": 13.333,
+            "h": 13.333,
+            "fill": "#ffd98a",
+            "anchor": "center",
+            "anchorY": "center",
+            "shape": "ellipse",
+            "shadow": {
+              "color": "rgba(40,22,0,0.4)",
+              "blur": 13.333,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "size": 37.333,
+            "weight": 600,
+            "color": "#ffe29a",
+            "x": 284,
+            "y": 880.0,
+            "align": "left",
+            "tpl": "{level}",
+            "ls": 1.333,
+            "shadow": {
+              "color": "rgba(40,22,0,0.55)",
+              "blur": 13.333,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "size": 266.667,
+            "weight": 700,
+            "color": "#FFFFFF",
+            "x": 80,
+            "y": 1066.667,
+            "align": "left",
+            "tpl": "{v}",
+            "ls": 2.667,
+            "shadow": {
+              "color": "rgba(40,22,0,0.55)",
+              "blur": 53.333,
+              "dy": 8.0
+            },
+            "decimals": 3
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "size": 29.333,
+            "weight": 300,
+            "color": "rgba(255,246,220,.82)",
+            "x": 88,
+            "y": 1229.333,
+            "align": "left",
+            "tpl": "最高值",
+            "ls": 5.333,
+            "shadow": {
+              "color": "rgba(40,22,0,0.5)",
+              "blur": 10.667,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "size": 64.0,
+            "weight": 500,
+            "color": "#FFF6DC",
+            "x": 88,
+            "y": 1298.667,
+            "align": "left",
+            "tpl": "{max}",
+            "shadow": {
+              "color": "rgba(40,22,0,0.5)",
+              "blur": 16.0,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "shape",
+            "x": 326,
+            "y": 1205.333,
+            "w": 2.0,
+            "h": 128.0,
+            "fill": "rgba(255,246,220,.3)",
+            "anchor": "left",
+            "anchorY": "top"
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "size": 29.333,
+            "weight": 300,
+            "color": "rgba(255,246,220,.82)",
+            "x": 358,
+            "y": 1229.333,
+            "align": "left",
+            "tpl": "最低值",
+            "ls": 5.333,
+            "shadow": {
+              "color": "rgba(40,22,0,0.5)",
+              "blur": 10.667,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "size": 64.0,
+            "weight": 500,
+            "color": "#FFF6DC",
+            "x": 358,
+            "y": 1298.667,
+            "align": "left",
+            "tpl": "{min}",
+            "shadow": {
+              "color": "rgba(40,22,0,0.5)",
+              "blur": 16.0,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "shape",
+            "x": 596,
+            "y": 1205.333,
+            "w": 2.0,
+            "h": 128.0,
+            "fill": "rgba(255,246,220,.3)",
+            "anchor": "left",
+            "anchorY": "top"
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "size": 29.333,
+            "weight": 300,
+            "color": "rgba(255,246,220,.82)",
+            "x": 628,
+            "y": 1229.333,
+            "align": "left",
+            "tpl": "身高系数",
+            "ls": 5.333,
+            "shadow": {
+              "color": "rgba(40,22,0,0.5)",
+              "blur": 10.667,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "size": 64.0,
+            "weight": 500,
+            "color": "#FFF6DC",
+            "x": 628,
+            "y": 1298.667,
+            "align": "left",
+            "tpl": "{h}",
+            "shadow": {
+              "color": "rgba(40,22,0,0.5)",
+              "blur": 16.0,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "shape",
+            "x": 866,
+            "y": 1205.333,
+            "w": 2.0,
+            "h": 128.0,
+            "fill": "rgba(255,246,220,.3)",
+            "anchor": "left",
+            "anchorY": "top"
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "size": 29.333,
+            "weight": 300,
+            "color": "rgba(255,246,220,.82)",
+            "x": 898,
+            "y": 1229.333,
+            "align": "left",
+            "tpl": "体型基准",
+            "ls": 5.333,
+            "shadow": {
+              "color": "rgba(40,22,0,0.5)",
+              "blur": 10.667,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "size": 64.0,
+            "weight": 500,
+            "color": "#FFF6DC",
+            "x": 898,
+            "y": 1298.667,
+            "align": "left",
+            "tpl": "{sc}",
+            "shadow": {
+              "color": "rgba(40,22,0,0.5)",
+              "blur": 16.0,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "shape",
+            "x": 1136,
+            "y": 1205.333,
+            "w": 2.0,
+            "h": 128.0,
+            "fill": "rgba(255,246,220,.3)",
+            "anchor": "left",
+            "anchorY": "top"
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "size": 29.333,
+            "weight": 300,
+            "color": "rgba(255,246,220,.82)",
+            "x": 1168,
+            "y": 1229.333,
+            "align": "left",
+            "tpl": "SkyHeight",
+            "ls": 5.333,
+            "shadow": {
+              "color": "rgba(40,22,0,0.5)",
+              "blur": 10.667,
+              "dy": 2.667
+            }
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "size": 64.0,
+            "weight": 500,
+            "color": "#FFF6DC",
+            "x": 1168,
+            "y": 1298.667,
+            "align": "left",
+            "tpl": "{y}.{m}.{d}",
+            "shadow": {
+              "color": "rgba(40,22,0,0.5)",
+              "blur": 16.0,
+              "dy": 2.667
+            }
           }
         ]
       }
