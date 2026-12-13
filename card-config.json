@@ -1,5 +1,5 @@
 {
-  "version": "card-2026-12-13-v10",
+  "version": "card-2026-12-13-v11",
   "schema": 2,
   "fonts": {
     "latin": "SkyLatin, Roboto, -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", sans-serif",
@@ -29,7 +29,8 @@
       "gap": 14,
       "padX": 16,
       "padY": 10,
-      "skeletonRadius": 26
+      "skeletonRadius": 14,
+      "radius": 14
     },
     "actions": {
       "gap": 10,
@@ -50,7 +51,7 @@
           "w": 1080,
           "h": 1440
         },
-        "radius": 64,
+        "radius": 0,
         "layers": [
           {
             "type": "bg",
@@ -182,7 +183,7 @@
           "w": 1080,
           "h": 1350
         },
-        "radius": 60,
+        "radius": 0,
         "layers": [
           {
             "type": "bg",
@@ -310,7 +311,7 @@
           "w": 1080,
           "h": 1920
         },
-        "radius": 56,
+        "radius": 0,
         "layers": [
           {
             "type": "bg",
