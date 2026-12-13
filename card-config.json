@@ -1,5 +1,5 @@
 {
-  "version": "card-2026-12-13-v11",
+  "version": "card-2026-12-13-v17",
   "schema": 2,
   "fonts": {
     "latin": "SkyLatin, Roboto, -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", sans-serif",
@@ -114,17 +114,6 @@
           },
           {
             "type": "text",
-            "font": "latin",
-            "tpl": "m",
-            "size": 56,
-            "weight": 500,
-            "color": "#8FB6EE",
-            "y": 748,
-            "x": 884,
-            "align": "left"
-          },
-          {
-            "type": "text",
             "font": "ui",
             "tpl": "{level}",
             "size": 68,
@@ -167,7 +156,7 @@
           {
             "type": "text",
             "font": "latin",
-            "tpl": "skyheight.pages.dev",
+            "tpl": "cutt.ly/skyheight",
             "size": 28,
             "weight": 400,
             "color": "#7C93B5",
@@ -242,17 +231,6 @@
           },
           {
             "type": "text",
-            "font": "latin",
-            "tpl": "m",
-            "size": 52,
-            "weight": 500,
-            "color": "#B08A3E",
-            "y": 722,
-            "x": 884,
-            "align": "left"
-          },
-          {
-            "type": "text",
             "font": "ui",
             "tpl": "{level}",
             "size": 64,
@@ -295,7 +273,7 @@
           {
             "type": "text",
             "font": "latin",
-            "tpl": "skyheight.pages.dev",
+            "tpl": "cutt.ly/skyheight",
             "size": 26,
             "weight": 400,
             "color": "#B3A791",
@@ -374,17 +352,6 @@
           },
           {
             "type": "text",
-            "font": "latin",
-            "tpl": "m",
-            "size": 42,
-            "weight": 500,
-            "color": "#D8B45C",
-            "y": 686,
-            "x": 930,
-            "align": "left"
-          },
-          {
-            "type": "text",
             "font": "ui",
             "tpl": "{level}",
             "size": 56,
@@ -427,11 +394,650 @@
           {
             "type": "text",
             "font": "latin",
-            "tpl": "skyheight.pages.dev",
+            "tpl": "cutt.ly/skyheight",
             "size": 24,
             "weight": 400,
             "color": "#7E8BA6",
             "y": 1400
+          }
+        ]
+      }
+    },
+    {
+      "id": "postcard",
+      "style": {
+        "size": {
+          "w": 1440,
+          "h": 2260
+        },
+        "radius": 0,
+        "layers": [
+          {
+            "type": "bg",
+            "mode": "solid",
+            "color": "#2b7ab5"
+          },
+          {
+            "type": "image",
+            "src": "https://skyheight.pages.dev/card1",
+            "x": 720,
+            "y": 0,
+            "anchorY": "top",
+            "w": 917.5221,
+            "h": 1146.9027,
+            "fit": "cover"
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "tpl": "当前身高",
+            "size": 21.6637,
+            "weight": 300,
+            "color": "#FFFFFF",
+            "x": 467,
+            "y": 340.2478,
+            "ls": 8.9204,
+            "shadow": {
+              "color": "rgba(10,60,120,.35)",
+              "blur": 7.646,
+              "dy": 1.2743
+            },
+            "align": "left"
+          },
+          {
+            "type": "shape",
+            "x": 693,
+            "y": 321.1327,
+            "w": 168.2124,
+            "h": 34.4071,
+            "fill": "#ffe9a8",
+            "anchor": "left",
+            "anchorY": "top",
+            "radius": 17.2035,
+            "shadow": {
+              "color": "rgba(255,226,140,.35)",
+              "blur": 15.292,
+              "dy": 3.823
+            }
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "tpl": "{level}",
+            "size": 17.8407,
+            "weight": 500,
+            "color": "#1b4f7c",
+            "x": 825,
+            "y": 340.2478,
+            "ls": 1.2743
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "tpl": "{v}",
+            "size": 186.0531,
+            "weight": 700,
+            "color": "#FFFFFF",
+            "x": 720,
+            "y": 470.8673,
+            "ls": 2.5487,
+            "shadow": {
+              "color": "rgba(10,60,120,.42)",
+              "blur": 38.2301,
+              "dy": 5.0973
+            },
+            "decimals": 3
+          },
+          {
+            "type": "shape",
+            "x": 0,
+            "y": 1111.2212,
+            "w": 917.5221,
+            "h": 382.3009,
+            "fill": "#fbfdff",
+            "anchor": "left",
+            "anchorY": "top",
+            "radius": 38.2301,
+            "shadow": {
+              "color": "rgba(8,48,72,.2)",
+              "blur": 31.8584,
+              "dy": -8.9204
+            }
+          },
+          {
+            "type": "shape",
+            "shape": "ellipse",
+            "x": 184,
+            "y": 1141.8053,
+            "w": 122.3363,
+            "h": 122.3363,
+            "fill": "#fbfdff",
+            "shadow": {
+              "color": "rgba(12,55,90,.2)",
+              "blur": 19.115,
+              "dy": 6.3717
+            }
+          },
+          {
+            "type": "avatar",
+            "x": 184,
+            "y": 1141.8053,
+            "size": 117.2389,
+            "shape": "circle",
+            "fit": "cover",
+            "ring": "#fbfdff",
+            "ringWidth": 5.0973
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "tpl": "",
+            "size": 39.5044,
+            "weight": 500,
+            "color": "#173a5e",
+            "x": 316,
+            "y": 1159.646,
+            "bind": "name",
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "tpl": "",
+            "size": 18.4779,
+            "weight": 400,
+            "color": "#7890a8",
+            "x": 318,
+            "y": 1201.6991,
+            "bind": "sign",
+            "ls": 1.9115,
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "tpl": "{y}.{m}.{d}",
+            "size": 24.2124,
+            "weight": 500,
+            "color": "#173a5e",
+            "x": 1352,
+            "y": 1157.7345,
+            "align": "right"
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "tpl": "SkyHeight",
+            "size": 16.5664,
+            "weight": 500,
+            "color": "#93a8bd",
+            "x": 1352,
+            "y": 1195.9646,
+            "ls": 2.5487,
+            "align": "right"
+          },
+          {
+            "type": "shape",
+            "x": 64,
+            "y": 1238.6549,
+            "w": 835.9646,
+            "h": 135.0796,
+            "fill": "#eef4fa",
+            "anchor": "left",
+            "anchorY": "top",
+            "radius": 25.4867
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "tpl": "最高值",
+            "size": 17.2035,
+            "weight": 400,
+            "color": "#7b93ab",
+            "x": 228,
+            "y": 1279.4336,
+            "ls": 2.5487
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "tpl": "{max}",
+            "size": 39.5044,
+            "weight": 500,
+            "color": "#173a5e",
+            "x": 228,
+            "y": 1324.0354
+          },
+          {
+            "type": "shape",
+            "x": 391,
+            "y": 1264.7788,
+            "w": 1.2743,
+            "h": 82.8319,
+            "fill": "#d9e5f0",
+            "anchor": "left",
+            "anchorY": "top"
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "tpl": "最低值",
+            "size": 17.2035,
+            "weight": 400,
+            "color": "#7b93ab",
+            "x": 556,
+            "y": 1279.4336,
+            "ls": 2.5487
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "tpl": "{min}",
+            "size": 39.5044,
+            "weight": 500,
+            "color": "#173a5e",
+            "x": 556,
+            "y": 1324.0354
+          },
+          {
+            "type": "shape",
+            "x": 719,
+            "y": 1264.7788,
+            "w": 1.2743,
+            "h": 82.8319,
+            "fill": "#d9e5f0",
+            "anchor": "left",
+            "anchorY": "top"
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "tpl": "身高系数",
+            "size": 17.2035,
+            "weight": 400,
+            "color": "#7b93ab",
+            "x": 885,
+            "y": 1279.4336,
+            "ls": 2.5487
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "tpl": "{h}",
+            "size": 39.5044,
+            "weight": 500,
+            "color": "#173a5e",
+            "x": 885,
+            "y": 1324.0354
+          },
+          {
+            "type": "shape",
+            "x": 1047,
+            "y": 1264.7788,
+            "w": 1.2743,
+            "h": 82.8319,
+            "fill": "#d9e5f0",
+            "anchor": "left",
+            "anchorY": "top"
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "tpl": "体型基准",
+            "size": 17.2035,
+            "weight": 400,
+            "color": "#7b93ab",
+            "x": 1213,
+            "y": 1279.4336,
+            "ls": 2.5487
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "tpl": "{sc}",
+            "size": 39.5044,
+            "weight": 500,
+            "color": "#173a5e",
+            "x": 1213,
+            "y": 1324.0354
+          },
+          {
+            "type": "image",
+            "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22112%22%20height%3D%22112%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236f8aa5%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2014a5%205%200%200%200%207.5.5l3-3a5%205%200%200%200-7-7l-1.7%201.7M14%2010a5%205%200%200%200-7.5-.5l-3%203a5%205%200%200%200%207%207l1.7-1.7%22/%3E%3C/svg%3E",
+            "x": 572,
+            "y": 1407.5044,
+            "w": 17.8407,
+            "h": 17.8407
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "tpl": "cutt.ly/skyheight",
+            "size": 19.115,
+            "weight": 500,
+            "color": "#6f8aa5",
+            "x": 600,
+            "y": 1408.7788,
+            "ls": 1.9115,
+            "align": "left"
+          }
+        ]
+      }
+    },
+    {
+      "id": "poster",
+      "style": {
+        "size": {
+          "w": 1440,
+          "h": 1800
+        },
+        "radius": 0,
+        "layers": [
+          {
+            "type": "bg",
+            "mode": "image",
+            "src": "https://skyheight.pages.dev/card1",
+            "fit": "cover",
+            "fallback": "#2b7ab5"
+          },
+          {
+            "type": "bg",
+            "mode": "gradient",
+            "angle": 90,
+            "stops": [
+              [
+                0,
+                "rgba(6,38,56,0)"
+              ],
+              [
+                0.6778,
+                "rgba(6,38,56,0)"
+              ],
+              [
+                0.8228,
+                "rgba(6,38,56,.55)"
+              ],
+              [
+                1,
+                "rgba(5,30,46,.92)"
+              ]
+            ]
+          },
+          {
+            "type": "shape",
+            "shape": "ellipse",
+            "x": 1270,
+            "y": 161.6,
+            "w": 137.6,
+            "h": 137.6,
+            "fill": "#f4f7fa",
+            "shadow": {
+              "color": "rgba(5,40,80,.3)",
+              "blur": 28.8,
+              "dy": 11.2
+            }
+          },
+          {
+            "type": "avatar",
+            "x": 1270,
+            "y": 161.6,
+            "size": 134.4,
+            "shape": "circle",
+            "fit": "cover",
+            "ring": "#f4f7fa",
+            "ringWidth": 3.2
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "tpl": "",
+            "size": 44.8,
+            "weight": 500,
+            "color": "#FFFFFF",
+            "x": 1154,
+            "y": 147.2,
+            "bind": "name",
+            "shadow": {
+              "color": "rgba(5,45,90,.4)",
+              "blur": 11.2,
+              "dy": 1.6
+            },
+            "align": "right"
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "tpl": "",
+            "size": 21.6,
+            "weight": 300,
+            "color": "rgba(255,255,255,.9)",
+            "x": 1154,
+            "y": 196.0,
+            "bind": "sign",
+            "ls": 3.2,
+            "shadow": {
+              "color": "rgba(5,45,90,.4)",
+              "blur": 11.2,
+              "dy": 1.6
+            },
+            "align": "right"
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "tpl": "当前身高",
+            "size": 27.2,
+            "weight": 300,
+            "color": "#FFFFFF",
+            "x": 467,
+            "y": 427.2,
+            "ls": 11.2,
+            "shadow": {
+              "color": "rgba(10,60,120,.35)",
+              "blur": 9.6,
+              "dy": 1.6
+            },
+            "align": "left"
+          },
+          {
+            "type": "shape",
+            "x": 693,
+            "y": 403.2,
+            "w": 211.2,
+            "h": 43.2,
+            "fill": "#ffe9a8",
+            "anchor": "left",
+            "anchorY": "top",
+            "radius": 21.6,
+            "shadow": {
+              "color": "rgba(255,226,140,.35)",
+              "blur": 19.2,
+              "dy": 4.8
+            }
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "tpl": "{level}",
+            "size": 22.4,
+            "weight": 500,
+            "color": "#1b4f7c",
+            "x": 825,
+            "y": 427.2,
+            "ls": 1.6
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "tpl": "{v}",
+            "size": 233.6,
+            "weight": 700,
+            "color": "#FFFFFF",
+            "x": 720,
+            "y": 591.2,
+            "ls": 3.2,
+            "shadow": {
+              "color": "rgba(10,60,120,.42)",
+              "blur": 48.0,
+              "dy": 6.4
+            },
+            "decimals": 3
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "tpl": "最高值",
+            "size": 20.8,
+            "weight": 300,
+            "color": "rgba(255,255,255,.82)",
+            "x": 234,
+            "y": 1249.6,
+            "ls": 4.8
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "tpl": "{max}",
+            "size": 51.2,
+            "weight": 500,
+            "color": "#FFFFFF",
+            "x": 234,
+            "y": 1303.2
+          },
+          {
+            "type": "shape",
+            "x": 395,
+            "y": 1232.0,
+            "w": 0.8,
+            "h": 104.0,
+            "fill": "rgba(255,255,255,.28)",
+            "anchor": "left",
+            "anchorY": "top"
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "tpl": "最低值",
+            "size": 20.8,
+            "weight": 300,
+            "color": "rgba(255,255,255,.82)",
+            "x": 559,
+            "y": 1249.6,
+            "ls": 4.8
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "tpl": "{min}",
+            "size": 51.2,
+            "weight": 500,
+            "color": "#FFFFFF",
+            "x": 559,
+            "y": 1303.2
+          },
+          {
+            "type": "shape",
+            "x": 719,
+            "y": 1232.0,
+            "w": 0.8,
+            "h": 104.0,
+            "fill": "rgba(255,255,255,.28)",
+            "anchor": "left",
+            "anchorY": "top"
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "tpl": "身高系数",
+            "size": 20.8,
+            "weight": 300,
+            "color": "rgba(255,255,255,.82)",
+            "x": 881,
+            "y": 1249.6,
+            "ls": 4.8
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "tpl": "{h}",
+            "size": 51.2,
+            "weight": 500,
+            "color": "#FFFFFF",
+            "x": 881,
+            "y": 1303.2
+          },
+          {
+            "type": "shape",
+            "x": 1043,
+            "y": 1232.0,
+            "w": 0.8,
+            "h": 104.0,
+            "fill": "rgba(255,255,255,.28)",
+            "anchor": "left",
+            "anchorY": "top"
+          },
+          {
+            "type": "text",
+            "font": "ui",
+            "tpl": "体型基准",
+            "size": 20.8,
+            "weight": 300,
+            "color": "rgba(255,255,255,.82)",
+            "x": 1205,
+            "y": 1249.6,
+            "ls": 4.8
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "tpl": "{sc}",
+            "size": 51.2,
+            "weight": 500,
+            "color": "#FFFFFF",
+            "x": 1205,
+            "y": 1303.2
+          },
+          {
+            "type": "shape",
+            "x": 72,
+            "y": 1358.4,
+            "w": 1036.8,
+            "h": 0.8,
+            "fill": "rgba(255,255,255,.2)",
+            "anchor": "left",
+            "anchorY": "top"
+          },
+          {
+            "type": "image",
+            "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22112%22%20height%3D%22112%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.78%29%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2014a5%205%200%200%200%207.5.5l3-3a5%205%200%200%200-7-7l-1.7%201.7M14%2010a5%205%200%200%200-7.5-.5l-3%203a5%205%200%200%200%207%207l1.7-1.7%22/%3E%3C/svg%3E",
+            "x": 86,
+            "y": 1396.0,
+            "w": 22.4,
+            "h": 22.4
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "tpl": "cutt.ly/skyheight",
+            "size": 21.6,
+            "weight": 500,
+            "color": "rgba(255,255,255,.78)",
+            "x": 114,
+            "y": 1397.6,
+            "ls": 2.4,
+            "align": "left"
+          },
+          {
+            "type": "text",
+            "font": "latin",
+            "tpl": "SkyHeight · {y}.{m}.{d}",
+            "size": 21.6,
+            "weight": 500,
+            "color": "rgba(255,255,255,.78)",
+            "x": 1368,
+            "y": 1397.6,
+            "ls": 2.4,
+            "align": "right"
           }
         ]
       }
