@@ -419,7 +419,7 @@
           },
           {
             "type": "image",
-            "src": "https://skyheight.pages.dev/card1",
+            "src": "https://skyheight.pages.dev/skycard1.png",
             "x": 720,
             "y": 0,
             "anchorY": "top",
@@ -736,7 +736,7 @@
           {
             "type": "bg",
             "mode": "image",
-            "src": "https://skyheight.pages.dev/card1",
+            "src": "https://skyheight.pages.dev/skycard1.png",
             "fit": "cover",
             "fallback": "#2b7ab5"
           },
