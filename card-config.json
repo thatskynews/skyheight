@@ -1,5 +1,5 @@
 {
-  "version": "card-2026-12-14-v28",
+  "version": "card-2026-12-14-v29",
   "schema": 2,
   "fonts": {
     "latin": "SkyLatin, Roboto, -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", sans-serif",
@@ -71,7 +71,11 @@
           {
             "type": "text",
             "font": "ui",
-            "tpl": "当前身高",
+            "tpl": {
+              "zh": "当前身高",
+              "en": "Height",
+              "hant": "當前身高"
+            },
             "size": 21.6637,
             "weight": 300,
             "color": "#FFFFFF",
@@ -231,7 +235,11 @@
           {
             "type": "text",
             "font": "ui",
-            "tpl": "最高值",
+            "tpl": {
+              "zh": "最高值",
+              "en": "Max",
+              "hant": "最高值"
+            },
             "size": 17.2035,
             "weight": 400,
             "color": "#7b93ab",
@@ -262,7 +270,11 @@
           {
             "type": "text",
             "font": "ui",
-            "tpl": "最低值",
+            "tpl": {
+              "zh": "最低值",
+              "en": "Min",
+              "hant": "最低值"
+            },
             "size": 17.2035,
             "weight": 400,
             "color": "#7b93ab",
@@ -293,7 +305,11 @@
           {
             "type": "text",
             "font": "ui",
-            "tpl": "身高系数",
+            "tpl": {
+              "zh": "身高系数",
+              "en": "Height factor",
+              "hant": "身高係數"
+            },
             "size": 17.2035,
             "weight": 400,
             "color": "#7b93ab",
@@ -324,7 +340,11 @@
           {
             "type": "text",
             "font": "ui",
-            "tpl": "体型基准",
+            "tpl": {
+              "zh": "体型基准",
+              "en": "Base scale",
+              "hant": "體型基準"
+            },
             "size": 17.2035,
             "weight": 400,
             "color": "#7b93ab",
@@ -466,7 +486,11 @@
           {
             "type": "text",
             "font": "ui",
-            "tpl": "当前身高",
+            "tpl": {
+              "zh": "当前身高",
+              "en": "Height",
+              "hant": "當前身高"
+            },
             "size": 27.2,
             "weight": 300,
             "color": "#FFFFFF",
@@ -527,7 +551,11 @@
           {
             "type": "text",
             "font": "ui",
-            "tpl": "最高值",
+            "tpl": {
+              "zh": "最高值",
+              "en": "Max",
+              "hant": "最高值"
+            },
             "size": 20.8,
             "weight": 300,
             "color": "rgba(255,255,255,.82)",
@@ -558,7 +586,11 @@
           {
             "type": "text",
             "font": "ui",
-            "tpl": "最低值",
+            "tpl": {
+              "zh": "最低值",
+              "en": "Min",
+              "hant": "最低值"
+            },
             "size": 20.8,
             "weight": 300,
             "color": "rgba(255,255,255,.82)",
@@ -589,7 +621,11 @@
           {
             "type": "text",
             "font": "ui",
-            "tpl": "身高系数",
+            "tpl": {
+              "zh": "身高系数",
+              "en": "Height factor",
+              "hant": "身高係數"
+            },
             "size": 20.8,
             "weight": 300,
             "color": "rgba(255,255,255,.82)",
@@ -620,7 +656,11 @@
           {
             "type": "text",
             "font": "ui",
-            "tpl": "体型基准",
+            "tpl": {
+              "zh": "体型基准",
+              "en": "Base scale",
+              "hant": "體型基準"
+            },
             "size": 20.8,
             "weight": 300,
             "color": "rgba(255,255,255,.82)",
@@ -795,7 +835,11 @@
             "x": 88,
             "y": 880.0,
             "align": "left",
-            "tpl": "当前身高",
+            "tpl": {
+              "zh": "当前身高",
+              "en": "Height",
+              "hant": "當前身高"
+            },
             "ls": 12.0,
             "shadow": {
               "color": "rgba(40,22,0,0.5)",
@@ -863,7 +907,11 @@
             "x": 88,
             "y": 1229.333,
             "align": "left",
-            "tpl": "最高值",
+            "tpl": {
+              "zh": "最高值",
+              "en": "Max",
+              "hant": "最高值"
+            },
             "ls": 5.333,
             "shadow": {
               "color": "rgba(40,22,0,0.5)",
@@ -906,7 +954,11 @@
             "x": 358,
             "y": 1229.333,
             "align": "left",
-            "tpl": "最低值",
+            "tpl": {
+              "zh": "最低值",
+              "en": "Min",
+              "hant": "最低值"
+            },
             "ls": 5.333,
             "shadow": {
               "color": "rgba(40,22,0,0.5)",
@@ -949,7 +1001,11 @@
             "x": 628,
             "y": 1229.333,
             "align": "left",
-            "tpl": "身高系数",
+            "tpl": {
+              "zh": "身高系数",
+              "en": "Height factor",
+              "hant": "身高係數"
+            },
             "ls": 5.333,
             "shadow": {
               "color": "rgba(40,22,0,0.5)",
@@ -992,7 +1048,11 @@
             "x": 898,
             "y": 1229.333,
             "align": "left",
-            "tpl": "体型基准",
+            "tpl": {
+              "zh": "体型基准",
+              "en": "Base scale",
+              "hant": "體型基準"
+            },
             "ls": 5.333,
             "shadow": {
               "color": "rgba(40,22,0,0.5)",
@@ -1174,7 +1234,11 @@
             "x": 88,
             "y": 880.0,
             "align": "left",
-            "tpl": "当前身高",
+            "tpl": {
+              "zh": "当前身高",
+              "en": "Height",
+              "hant": "當前身高"
+            },
             "ls": 12.0,
             "shadow": {
               "color": "rgba(40,22,0,0.5)",
@@ -1242,7 +1306,11 @@
             "x": 88,
             "y": 1229.333,
             "align": "left",
-            "tpl": "最高值",
+            "tpl": {
+              "zh": "最高值",
+              "en": "Max",
+              "hant": "最高值"
+            },
             "ls": 5.333,
             "shadow": {
               "color": "rgba(40,22,0,0.5)",
@@ -1285,7 +1353,11 @@
             "x": 358,
             "y": 1229.333,
             "align": "left",
-            "tpl": "最低值",
+            "tpl": {
+              "zh": "最低值",
+              "en": "Min",
+              "hant": "最低值"
+            },
             "ls": 5.333,
             "shadow": {
               "color": "rgba(40,22,0,0.5)",
@@ -1328,7 +1400,11 @@
             "x": 628,
             "y": 1229.333,
             "align": "left",
-            "tpl": "身高系数",
+            "tpl": {
+              "zh": "身高系数",
+              "en": "Height factor",
+              "hant": "身高係數"
+            },
             "ls": 5.333,
             "shadow": {
               "color": "rgba(40,22,0,0.5)",
@@ -1371,7 +1447,11 @@
             "x": 898,
             "y": 1229.333,
             "align": "left",
-            "tpl": "体型基准",
+            "tpl": {
+              "zh": "体型基准",
+              "en": "Base scale",
+              "hant": "體型基準"
+            },
             "ls": 5.333,
             "shadow": {
               "color": "rgba(40,22,0,0.5)",
@@ -1563,7 +1643,11 @@
             "x": 1017,
             "y": 408.0,
             "align": "right",
-            "tpl": "当前身高",
+            "tpl": {
+              "zh": "当前身高",
+              "en": "Height",
+              "hant": "當前身高"
+            },
             "ls": 12.0,
             "shadow": {
               "color": "rgba(14,18,48,0.6)",
@@ -1615,7 +1699,11 @@
             "x": 72,
             "y": 1261.333,
             "align": "left",
-            "tpl": "最高值",
+            "tpl": {
+              "zh": "最高值",
+              "en": "Max",
+              "hant": "最高值"
+            },
             "ls": 4.0,
             "shadow": {
               "color": "rgba(14,18,48,0.6)",
@@ -1658,7 +1746,11 @@
             "x": 248,
             "y": 1261.333,
             "align": "left",
-            "tpl": "最低值",
+            "tpl": {
+              "zh": "最低值",
+              "en": "Min",
+              "hant": "最低值"
+            },
             "ls": 4.0,
             "shadow": {
               "color": "rgba(14,18,48,0.6)",
@@ -1701,7 +1793,11 @@
             "x": 424,
             "y": 1261.333,
             "align": "left",
-            "tpl": "身高系数",
+            "tpl": {
+              "zh": "身高系数",
+              "en": "Height factor",
+              "hant": "身高係數"
+            },
             "ls": 4.0,
             "shadow": {
               "color": "rgba(14,18,48,0.6)",
@@ -1744,7 +1840,11 @@
             "x": 600,
             "y": 1261.333,
             "align": "left",
-            "tpl": "体型基准",
+            "tpl": {
+              "zh": "体型基准",
+              "en": "Base scale",
+              "hant": "體型基準"
+            },
             "ls": 4.0,
             "shadow": {
               "color": "rgba(14,18,48,0.6)",
@@ -1849,7 +1949,11 @@
             "x": 1199,
             "y": 296.0,
             "align": "center",
-            "tpl": "当前身高",
+            "tpl": {
+              "zh": "当前身高",
+              "en": "Height",
+              "hant": "當前身高"
+            },
             "ls": 13.333
           },
           {
@@ -1906,7 +2010,11 @@
             "x": 468,
             "y": 736.0,
             "align": "center",
-            "tpl": "最高值",
+            "tpl": {
+              "zh": "最高值",
+              "en": "Max",
+              "hant": "最高值"
+            },
             "ls": 6.667,
             "shadow": {
               "color": "rgba(8,16,70,0.6)",
@@ -1939,7 +2047,11 @@
             "x": 468,
             "y": 736.0,
             "align": "center",
-            "tpl": "最高值",
+            "tpl": {
+              "zh": "最高值",
+              "en": "Max",
+              "hant": "最高值"
+            },
             "ls": 6.667,
             "shadow": {
               "color": "rgba(8,16,70,0.5)",
@@ -1972,7 +2084,11 @@
             "x": 668,
             "y": 293.333,
             "align": "center",
-            "tpl": "身高系数",
+            "tpl": {
+              "zh": "身高系数",
+              "en": "Height factor",
+              "hant": "身高係數"
+            },
             "ls": 6.667,
             "shadow": {
               "color": "rgba(8,16,70,0.6)",
@@ -2005,7 +2121,11 @@
             "x": 668,
             "y": 293.333,
             "align": "center",
-            "tpl": "身高系数",
+            "tpl": {
+              "zh": "身高系数",
+              "en": "Height factor",
+              "hant": "身高係數"
+            },
             "ls": 6.667,
             "shadow": {
               "color": "rgba(8,16,70,0.5)",
@@ -2038,7 +2158,11 @@
             "x": 726,
             "y": 864.0,
             "align": "center",
-            "tpl": "最低值",
+            "tpl": {
+              "zh": "最低值",
+              "en": "Min",
+              "hant": "最低值"
+            },
             "ls": 6.667,
             "shadow": {
               "color": "rgba(8,16,70,0.6)",
@@ -2071,7 +2195,11 @@
             "x": 726,
             "y": 864.0,
             "align": "center",
-            "tpl": "最低值",
+            "tpl": {
+              "zh": "最低值",
+              "en": "Min",
+              "hant": "最低值"
+            },
             "ls": 6.667,
             "shadow": {
               "color": "rgba(8,16,70,0.5)",
@@ -2104,7 +2232,11 @@
             "x": 928,
             "y": 1024.0,
             "align": "center",
-            "tpl": "体型基准",
+            "tpl": {
+              "zh": "体型基准",
+              "en": "Base scale",
+              "hant": "體型基準"
+            },
             "ls": 6.667,
             "shadow": {
               "color": "rgba(8,16,70,0.6)",
@@ -2137,7 +2269,11 @@
             "x": 928,
             "y": 1024.0,
             "align": "center",
-            "tpl": "体型基准",
+            "tpl": {
+              "zh": "体型基准",
+              "en": "Base scale",
+              "hant": "體型基準"
+            },
             "ls": 6.667,
             "shadow": {
               "color": "rgba(8,16,70,0.5)",
@@ -2352,7 +2488,11 @@
             "x": 540,
             "y": 475.5,
             "align": "center",
-            "tpl": "当前身高",
+            "tpl": {
+              "zh": "当前身高",
+              "en": "Height",
+              "hant": "當前身高"
+            },
             "ls": 9.0,
             "shadow": {
               "color": "rgba(255,255,255,.9)",
@@ -2452,7 +2592,11 @@
             "x": 135,
             "y": 1392.0,
             "align": "center",
-            "tpl": "最高值",
+            "tpl": {
+              "zh": "最高值",
+              "en": "Max",
+              "hant": "最高值"
+            },
             "ls": 4.5,
             "shadow": {
               "color": "rgba(8,55,90,.6)",
@@ -2501,7 +2645,11 @@
             "x": 945,
             "y": 1392.0,
             "align": "center",
-            "tpl": "最低值",
+            "tpl": {
+              "zh": "最低值",
+              "en": "Min",
+              "hant": "最低值"
+            },
             "ls": 4.5,
             "shadow": {
               "color": "rgba(8,55,90,.6)",
@@ -2641,7 +2789,11 @@
             "x": 1030,
             "y": 294.4,
             "align": "right",
-            "tpl": "当前身高",
+            "tpl": {
+              "zh": "当前身高",
+              "en": "Height",
+              "hant": "當前身高"
+            },
             "ls": 10.667,
             "shadow": {
               "color": "rgba(225,255,196,.8)",
@@ -2709,7 +2861,11 @@
             "x": 768,
             "y": 1141.333,
             "align": "left",
-            "tpl": "最高值",
+            "tpl": {
+              "zh": "最高值",
+              "en": "Max",
+              "hant": "最高值"
+            },
             "ls": 3.2,
             "shadow": {
               "color": "rgba(0,0,0,.8)",
@@ -2758,7 +2914,11 @@
             "x": 768,
             "y": 1196.8,
             "align": "left",
-            "tpl": "最低值",
+            "tpl": {
+              "zh": "最低值",
+              "en": "Min",
+              "hant": "最低值"
+            },
             "ls": 3.2,
             "shadow": {
               "color": "rgba(0,0,0,.8)",
@@ -2807,7 +2967,11 @@
             "x": 768,
             "y": 1252.267,
             "align": "left",
-            "tpl": "身高系数",
+            "tpl": {
+              "zh": "身高系数",
+              "en": "Height factor",
+              "hant": "身高係數"
+            },
             "ls": 3.2,
             "shadow": {
               "color": "rgba(0,0,0,.8)",
@@ -2856,7 +3020,11 @@
             "x": 768,
             "y": 1307.733,
             "align": "left",
-            "tpl": "体型基准",
+            "tpl": {
+              "zh": "体型基准",
+              "en": "Base scale",
+              "hant": "體型基準"
+            },
             "ls": 3.2,
             "shadow": {
               "color": "rgba(0,0,0,.8)",
@@ -2951,7 +3119,11 @@
             "x": 645,
             "y": 386.133,
             "align": "center",
-            "tpl": "当前身高",
+            "tpl": {
+              "zh": "当前身高",
+              "en": "Height",
+              "hant": "當前身高"
+            },
             "ls": 12.8,
             "shadow": {
               "color": "rgba(255,255,255,.95)",
@@ -3036,7 +3208,11 @@
             "x": 214,
             "y": 151.467,
             "align": "left",
-            "tpl": "最高值",
+            "tpl": {
+              "zh": "最高值",
+              "en": "Max",
+              "hant": "最高值"
+            },
             "ls": 5.333,
             "shadow": {
               "color": "rgba(8,60,100,.55)",
@@ -3053,7 +3229,11 @@
             "x": 214,
             "y": 151.467,
             "align": "left",
-            "tpl": "最高值",
+            "tpl": {
+              "zh": "最高值",
+              "en": "Max",
+              "hant": "最高值"
+            },
             "ls": 5.333,
             "shadow": {
               "color": "rgba(8,60,100,.55)",
@@ -3134,7 +3314,11 @@
             "x": 232,
             "y": 1100.8,
             "align": "center",
-            "tpl": "最低值",
+            "tpl": {
+              "zh": "最低值",
+              "en": "Min",
+              "hant": "最低值"
+            },
             "ls": 5.333,
             "shadow": {
               "color": "rgba(6,60,56,.7)",
@@ -3151,7 +3335,11 @@
             "x": 232,
             "y": 1100.8,
             "align": "center",
-            "tpl": "最低值",
+            "tpl": {
+              "zh": "最低值",
+              "en": "Min",
+              "hant": "最低值"
+            },
             "ls": 5.333,
             "shadow": {
               "color": "rgba(6,60,56,.7)",
@@ -3263,7 +3451,11 @@
             "x": 905,
             "y": 138.667,
             "align": "center",
-            "tpl": "当前身高",
+            "tpl": {
+              "zh": "当前身高",
+              "en": "Height",
+              "hant": "當前身高"
+            },
             "ls": 17.333,
             "shadow": {
               "color": "rgba(122,34,82,.5)",
@@ -3280,7 +3472,11 @@
             "x": 905,
             "y": 138.667,
             "align": "center",
-            "tpl": "当前身高",
+            "tpl": {
+              "zh": "当前身高",
+              "en": "Height",
+              "hant": "當前身高"
+            },
             "ls": 17.333,
             "shadow": {
               "color": "rgba(122,34,82,.35)",
@@ -3475,7 +3671,11 @@
             "x": 1196,
             "y": 1338.667,
             "align": "center",
-            "tpl": "最高值",
+            "tpl": {
+              "zh": "最高值",
+              "en": "Max",
+              "hant": "最高值"
+            },
             "ls": 8.0,
             "shadow": {
               "color": "rgba(255,255,255,.95)",
@@ -3492,7 +3692,11 @@
             "x": 1196,
             "y": 1338.667,
             "align": "center",
-            "tpl": "最高值",
+            "tpl": {
+              "zh": "最高值",
+              "en": "Max",
+              "hant": "最高值"
+            },
             "ls": 8.0,
             "shadow": {
               "color": "rgba(255,255,255,.95)",
@@ -3525,7 +3729,11 @@
             "x": 1424,
             "y": 1338.667,
             "align": "center",
-            "tpl": "最低值",
+            "tpl": {
+              "zh": "最低值",
+              "en": "Min",
+              "hant": "最低值"
+            },
             "ls": 8.0,
             "shadow": {
               "color": "rgba(255,255,255,.95)",
@@ -3542,7 +3750,11 @@
             "x": 1424,
             "y": 1338.667,
             "align": "center",
-            "tpl": "最低值",
+            "tpl": {
+              "zh": "最低值",
+              "en": "Min",
+              "hant": "最低值"
+            },
             "ls": 8.0,
             "shadow": {
               "color": "rgba(255,255,255,.95)",
