@@ -3182,8 +3182,22 @@ zh: {
       g.restore();
     }
   }
+  var CARD_TPL_I18N = {
+    '当前身高': { en: 'Height', hant: '當前身高' },
+    '最高值': { en: 'Max', hant: '最高值' },
+    '最低值': { en: 'Min', hant: '最低值' },
+    '身高系数': { en: 'Height factor', hant: '身高係數' },
+    '体型基准': { en: 'Base scale', hant: '體型基準' }
+  };
   function cardTplPick(v) {
-    if (!v || typeof v !== 'object') return v;
+    if (!v || typeof v !== 'object') {
+      var tu = v ? CARD_TPL_I18N[v] : null;
+      if (tu) {
+        if (lang === 'en') return tu.en != null ? tu.en : v;
+        if (tw) return tu.hant != null ? tu.hant : v;
+      }
+      return v;
+    }
     if (lang === 'en') return v.en != null ? v.en : (v.zh != null ? v.zh : '');
     if (tw) return v.hant != null ? v.hant : (v.zh != null ? v.zh : '');
     return v.zh != null ? v.zh : '';
