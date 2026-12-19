@@ -5,7 +5,7 @@
     "uiFx": "frost",
     "ctrlShape": "pill",
     "btnFx": "on",
-    "btnVis": "glow",
+    "btnVis": "aura",
     "fabVis": "off"
   },
   "params": {
