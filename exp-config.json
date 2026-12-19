@@ -2,10 +2,10 @@
   "version": "winter-2026-demo",
   "segments": {
     "weather": "snow",
-    "uiFx": "flat",
-    "ctrlShape": "round",
-    "btnFx": "off",
-    "btnVis": "off",
+    "uiFx": "frost",
+    "ctrlShape": "pill",
+    "btnFx": "on",
+    "btnVis": "glow",
     "fabVis": "off"
   },
   "params": {
