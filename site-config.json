@@ -1,8 +1,25 @@
 {
-  "version": "1",
+  "version": "3",
   "social": {
     "douyin": "https://v.douyin.com/VxfEB_3VaKs/",
-    "qq": "https://pd.qq.com/s/4pcy8vc82",
+    "qq": [
+      {
+        "name": {
+          "zh": "Sky/news频道社区",
+          "en": "Sky/news Channel",
+          "hant": "Sky/news 頻道社群"
+        },
+        "url": "https://pd.qq.com/s/4pcy8vc82"
+      },
+      {
+        "name": {
+          "zh": "Sky/height交流社群",
+          "en": "Sky/height Community",
+          "hant": "Sky/height 交流社群"
+        },
+        "url": "https://qm.qq.com/q/22LttM90yY"
+      }
+    ],
     "kuaishou": "https://v.kuaishou.com/KADDKJ9p"
   }
 }

@@ -240,9 +240,16 @@ svg{display:block;flex:none}
 .social-links a{color:var(--on-surface);opacity:1;transition:opacity .2s;display:flex;align-items:center;justify-content:center;}
 .social-links a:active{opacity:0.6;}
 .social-links svg{fill:currentColor;}
+#sp-list{display:flex;flex-direction:column;gap:10px;padding:2px 0 8px;margin:0 -8px}
+.sp-item{display:flex;align-items:center;width:100%;padding:15px 14px;border:0;border-radius:16px;
+  background:var(--surface-container);color:var(--on-surface);font-size:14px;font-family:inherit;
+  text-align:left;cursor:pointer;transition:opacity .15s}
+.sp-item:active{opacity:.6}
+.sp-item .sp-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .icon-douyin{width:24px;height:24px;}
 .icon-qq{width:24px;height:24px;}
 .icon-kuaishou{width:22px;height:22px;}
+.social-links svg.icon-custom{width:24px;height:24px;display:block;flex:none}
 .mask{position:fixed;inset:0;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
 .mask.show{opacity:1;pointer-events:auto}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-width:560px;margin:0 auto;background:var(--surface);
@@ -1186,6 +1193,12 @@ a.btn{text-decoration:none}
 </div>
 </div>
 <div class="mask" id="mask"></div>
+<div class="sheet" id="sheet-social-pick" role="dialog" aria-modal="true">
+  <div class="sheet-top" data-grab><i></i></div>
+  <div class="sheet-body">
+    <div id="sp-list"></div>
+  </div>
+</div>
 <div class="sheet" id="sheet-help" role="dialog" aria-modal="true">
   <div class="sheet-top" data-grab><i></i><h2 data-i="helpTitle"></h2></div>
   <div class="sheet-body">
@@ -2603,6 +2616,8 @@ zh: {
       if (current && !current.replay) $('fab-reset').classList.remove('hidden');
     }
   }
+
+  try { window.__skySheet = { open: openSheet, close: closeSheet }; } catch (e) {}
 
   $('mask').addEventListener('click', function () { closeSheet(null, false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(null, false); });
@@ -4462,7 +4477,7 @@ function importAvatar(file) {
   });
   var editMode = null;
       function getMax(mode) {
-      if (lang === 'zh') return mode === 'name' ? 6 : 24;
+      if (lang === 'zh') return mode === 'name' ? 20 : 24;
       return mode === 'name' ? 16 : 64;
     }
   function openEdit(mode) {
@@ -4906,6 +4921,9 @@ function importAvatar(file) {
   $('btn-settings').addEventListener('click', function () { dlog('action', 'entry', 'btnSettings'); renderSettings(); openSheet('sheet-settings'); });
   $('btn-top-avatar').addEventListener('click', function () { dlog('action', 'entry', 'btnAvatar'); renderSettings(); openAvatarSheet(); });
 
+  function pickUpdateNode(raw) {
+    return (raw && typeof raw === 'object' && raw.version) ? raw : null;
+  }
   var VERSION_URL = 'version.json';
   var K_UPDATE_IGNORE = 'sky-height-update-ignore';
   var K_LAST_CHECK = 'sky-height-last-check';
@@ -5256,6 +5274,16 @@ function renderLegal() {
     dlog('info', 'update', manual ? 'updCheckManual' : 'updCheckAuto');
     try {
       var now = Date.now();
+      if (manual) toast(t('updateChecking'));
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var to = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+      var resp;
+      try { resp = await fetch(VERSION_URL + '?t=' + now, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined }); }
+      finally { clearTimeout(to); }
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      var remote = pickUpdateNode(await resp.json());
+      if (!remote) return;
+
       if (!manual) {
         var ign = lsGet(K_UPDATE_IGNORE);
         if (ign) {
@@ -5264,19 +5292,10 @@ function renderLegal() {
         }
         var lc = lsGet(K_LAST_CHECK);
         if (lc && (now - Number(lc)) / 864e5 < 7) { dlog('info', 'update', 'updSkipThrottle'); return; }
-      } else {
-        toast(t('updateChecking'));
       }
-      var ctrl = window.AbortController ? new AbortController() : null;
-      var to = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
-      var resp;
-      try { resp = await fetch(VERSION_URL + '?t=' + now, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined }); }
-      finally { clearTimeout(to); }
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      var remote = await resp.json();
-      if (!remote || !remote.version) throw new Error('bad version.json');
       lsSet(K_LAST_CHECK, String(now));
-      if (isRemoteNewer(remote)) {
+      var newer = isRemoteNewer(remote);
+      if (newer) {
         var notes = remote.changelog;
         if (Array.isArray(notes)) notes = notes.join('\n');
         else if (notes && typeof notes === 'object') notes = notes[lang] || notes.zh || notes.en;
@@ -6503,7 +6522,31 @@ function loadAvatars(cb) {
   var pendingAnchor = null;
   var lastTap = 0;
 
+  function socialPick(a, items) {
+    var host = document.getElementById('sp-list');
+    if (!host || !window.__skySheet) return;
+    host.innerHTML = '';
+    for (var i = 0; i < items.length; i++) {
+      (function (it) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sp-item';
+        var sp = document.createElement('span');
+        sp.className = 'sp-name';
+        sp.textContent = socialName(it.name) || ((a.getAttribute('aria-label') || '') + ' ' + (i + 1)).trim();
+        b.appendChild(sp);
+        b.addEventListener('click', function () {
+          try { window.__skySheet.close('sheet-social-pick'); } catch (e) {}
+          try { window.open(it.url, '_blank'); } catch (e) {}
+        });
+        host.appendChild(b);
+      })(items[i]);
+    }
+    window.__skySheet.open('sheet-social-pick');
+  }
+
   function openLink(a) {
+    if (a && a._sl && a._sl.length > 1) { socialPick(a, a._sl); return; }
     var u = a.getAttribute('data-url');
     if (u) { window.open(u, '_blank'); return; }
     var raw = a.getAttribute('onclick') || '';
@@ -6546,9 +6589,73 @@ function loadAvatars(cb) {
     setTimeout(function () { box.style.transition = ''; }, 0);
   }
 
+  var SITE_BUILTIN = {
+    version: '1',
+    social: {
+      douyin: 'https://v.douyin.com/VxfEB_3VaKs/',
+      qq: 'https://pd.qq.com/s/4pcy8vc82',
+      kuaishou: 'https://v.kuaishou.com/KADDKJ9p'
+    }
+  };
+  var SITE_VER = 0;
+  function siteVer(v) { var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+  function siteApplyCfg(c) {
+    if (!c || typeof c !== 'object' || !c.social || typeof c.social !== 'object') return false;
+    var v = siteVer(c.version);
+    if (v && v < SITE_VER) return false;
+    if (v) SITE_VER = v;
+    applySocial(c.social);
+    return true;
+  }
   var SITE_URL = './site-config.json';
   var SITE_REMOTE = 'https://skyheight.pages.dev/site-config.json';
   var K_SITE = 'sky-height-site-cfg';
+
+  function socialLinks(v) {
+    var out = [];
+    function ok(u) { return typeof u === 'string' && /^https?:\/\//i.test(u); }
+    if (typeof v === 'string') { if (ok(v)) out.push({ name: '', url: v }); return out; }
+    if (Object.prototype.toString.call(v) === '[object Array]') {
+      for (var i = 0; i < v.length; i++) {
+        var it = v[i];
+        if (typeof it === 'string') { if (ok(it)) out.push({ name: '', url: it }); }
+        else if (it && typeof it === 'object' && ok(it.url)) out.push({ name: it.name || '', url: it.url });
+      }
+    }
+    return out;
+  }
+  function socialName(n) {
+    if (!n) return '';
+    if (typeof n === 'string') return n;
+    if (typeof n !== 'object') return '';
+    var de = document.documentElement;
+    var lc = de.getAttribute('data-lang') === 'en' ? 'en' : (de.hasAttribute('data-tw') ? 'hant' : 'zh');
+    return n[lc] || n.zh || n.en || n.hant || '';
+  }
+  function socialIcon(raw) {
+    if (!raw || typeof raw !== 'string') return null;
+    if (!/^\s*<svg[\s>]/i.test(raw)) return null;
+    var doc = null;
+    try { doc = new DOMParser().parseFromString(raw, 'image/svg+xml'); } catch (e) { return null; }
+    if (!doc) return null;
+    var root = doc.documentElement;
+    if (!root || String(root.nodeName).toLowerCase() !== 'svg') return null;
+    if (doc.getElementsByTagName('parsererror').length) return null;
+    var kill = root.querySelectorAll('script,foreignObject,iframe,object,embed,animate,set');
+    for (var i = kill.length - 1; i >= 0; i--) kill[i].parentNode.removeChild(kill[i]);
+    var nodes = [root].concat(Array.prototype.slice.call(root.querySelectorAll('*')));
+    for (var j = 0; j < nodes.length; j++) {
+      var el = nodes[j], at = el.attributes;
+      for (var k = at.length - 1; k >= 0; k--) {
+        var nm = String(at[k].name).toLowerCase(), val = String(at[k].value || '');
+        if (nm.slice(0, 2) === 'on') { el.removeAttribute(at[k].name); continue; }
+        if ((nm === 'href' || nm === 'xlink:href' || nm === 'src') && /^\s*(javascript|data:text\/html)/i.test(val)) {
+          el.removeAttribute(at[k].name);
+        }
+      }
+    }
+    return document.importNode(root, true);
+  }
 
   function applySocial(map) {
     if (!map || typeof map !== 'object') return;
@@ -6556,12 +6663,33 @@ function loadAvatars(cb) {
     for (var i = 0; i < links.length; i++) {
       var a = links[i], id = a.getAttribute('data-social');
       if (!id || !(id in map)) continue;
-      var u = map[id];
-      if (typeof u === 'string' && /^https?:\/\//i.test(u)) {
-        a.setAttribute('data-url', u);
-        a.style.display = '';
-      } else if (u === false || u === null || u === '') {
+      var v = map[id], items, icon = '';
+      if (v && typeof v === 'object' && Object.prototype.toString.call(v) !== '[object Array]' &&
+          (v.links !== undefined || v.icon !== undefined)) {
+        items = socialLinks(v.links);
+        icon = typeof v.icon === 'string' ? v.icon : '';
+      } else {
+        items = socialLinks(v);
+      }
+      a._sl = items.length > 1 ? items : null;
+      if (!items.length) {
         a.style.display = 'none';
+        a.removeAttribute('data-url');
+        continue;
+      }
+      a.style.display = '';
+      a.setAttribute('data-url', items[0].url);
+
+      var curSvg = a.querySelector('svg');
+      if (!a._origSvg && curSvg) a._origSvg = curSvg.cloneNode(true);
+      if (icon) {
+        var node = socialIcon(icon);
+        if (node) {
+          node.setAttribute('class', ((a._origSvg && a._origSvg.getAttribute('class')) || 'icon-custom') + ' icon-custom');
+          if (curSvg) a.replaceChild(node, curSvg); else a.appendChild(node);
+        }
+      } else if (curSvg && curSvg.classList && curSvg.classList.contains('icon-custom') && a._origSvg) {
+        a.replaceChild(a._origSvg.cloneNode(true), curSvg);
       }
     }
   }
@@ -6579,8 +6707,7 @@ function loadAvatars(cb) {
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (c) {
           clearTimeout(to);
-          if (!c || typeof c !== 'object' || !c.social) throw new Error('bad');
-          applySocial(c.social);
+          if (!siteApplyCfg(c)) throw new Error('bad');
           try { localStorage.setItem(K_SITE, JSON.stringify(c)); } catch (e) {}
         })
         .catch(function () { clearTimeout(to); grab(); });
@@ -6589,9 +6716,10 @@ function loadAvatars(cb) {
   }
 
   function siteCfgBoot() {
+    try { siteApplyCfg(SITE_BUILTIN); } catch (e) {}
     var raw = null;
     try { raw = localStorage.getItem(K_SITE); } catch (e) {}
-    if (raw) { try { applySocial((JSON.parse(raw) || {}).social); } catch (e) {} }
+    if (raw) { try { siteApplyCfg(JSON.parse(raw)); } catch (e) {} }
     siteCfgPull();
   }
   try { siteCfgBoot(); } catch (e) {}
