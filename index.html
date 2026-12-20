@@ -5880,7 +5880,6 @@ function loadAvatars(cb) {
         return;
       }
 
-      // 后端可控：params.dismissAfter=true 时，点击即收起本条公告（dismissRememberHours 缺省 0=永久）
       var n = ctx && ctx.notice;
       if (p.dismissAfter && n && !CFG.preview) {
         var hours = Number(p.dismissRememberHours) || 0;
@@ -6547,7 +6546,6 @@ function loadAvatars(cb) {
     setTimeout(function () { box.style.transition = ''; }, 0);
   }
 
-  // ── 站点配置：社交链接以后端 site-config.json 为准 ──
   var SITE_URL = './site-config.json';
   var SITE_REMOTE = 'https://skyheight.pages.dev/site-config.json';
   var K_SITE = 'sky-height-site-cfg';
