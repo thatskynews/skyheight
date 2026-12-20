@@ -1,7 +1,7 @@
 {
   "version": "1.0.7",
   "build": "7215",
-  "size": "14.28MB",
+  "size": "14.30MB",
   "changelog": "2027\n- 版本内部构建优化/Internal build optimization\n- 优化外观二维码检查/Optimized appearance QR code inspection",
   "url": "https://skyheight.pages.dev/SkyHeight.apk"
 }
